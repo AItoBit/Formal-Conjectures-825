@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "Equation 677 does not imply Equation 255 in finite magmas of order 377"
+  description: >-
+    A Lean certificate for the multiplication table reported by lukasimons.
+    All 142129 ordered pairs satisfy Equation 677. The input zero violates
+    Equation 255. This gives a negative answer to Equational Theories problem 8.1.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.RA", "math.LO"]
+  msc2020: ["08B05", "68V15"]
+sources:
+  - title: "Finite counterexample of order 377 to Equation 677 ⇒ Equation 255 (Problem 8.1)"
+    authors: ["lukasimons"]
+    type: "web post"
+    id: "https://github.com/teorth/equational_theories/issues/1538"
+    location: "https://github.com/teorth/equational_theories/issues/1538"
+    relationship: "formalizes"
+    note: "The numerical witness and the mathematical counterexample are due to the cited author."
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures, Equational Theories problem 8.1"
+    authors: ["The Formal Conjectures Authors"]
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/Other/EquationalTheories_677_255.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+related_formalizations:
+  - id: "https://github.com/teorth/equational_theories/pull/1544"
+    relationship: "independent"
+    note: "A distinct finite witness on 197 elements."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000041"
+    relationship: "independent"
+    note: "The general magma result uses an infinite carrier."
+  - id: "https://github.com/AItoBit/Formal-Conjectures-825/tree/fe37823ae5017dd82c221798980c2c0676f505f7/Research/work-algebra/proof"
+    relationship: "adapts"
+    note: "Our earlier standalone certificate, consolidated here into one proof module."
+status:
+  scope: >-
+    A total binary operation on Fin 377 with the exact two properties.
+    No minimality or uniqueness claim. All definitions used by the proof are included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Python table reconstruction, independent arithmetic checks, Lean kernel reduction."
+      cost:
+        wall_time: "Approximately one hour including source analysis and packaging"
+        spend_usd: "not tracked"
+        hardware: "Hosted Linux environment"
+      prompting_notes: "Check open-labelled statements against primary sources and verify a finite counterexample."
+  spend_usd: "not tracked"
+  notes: >-
+    AItoBit requested and authorized this formalization. Codex prepared the Lean proof,
+    encoded the numerical data and performed the checks. No independent human proof review is claimed.
+fidelity:
+  divergences: >-
+    A concrete existence theorem replaces the yes-or-no formulation. Specializing
+    a universal implication over finite magmas to Fin 377 immediately refutes it.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Checked the order of variables and parentheses against the source. Python verified the table separately."
+alignment:
+  namespace: "E677"
+  statements:
+    - source: "Equational Theories problem 8.1, order 377 witness"
+      lean: "E677.finite_countermodel"
+      module: "Solution"
+      status: "proved"
+      note: "The entire table is data in the proof. Only the two laws and cardinality appear in the statement."
+acknowledgements: "lukasimons for the example, and the Equational Theories and Formal Conjectures contributors."

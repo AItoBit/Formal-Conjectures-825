@@ -1,52 +1,19 @@
-# Formal Conjectures · 825 statements
+# A finite model separating Equations 677 and 255
 
-A research notebook and standalone Lean project for 825 statements from 12 collections. The row IDs follow the original export in order, starting at 001. Each record links to [the source revision](https://github.com/google-deepmind/formal-conjectures/tree/91804c04e56b45f7b1a8c398737b9df77a3118d8). The label `research open` records what the source said at that revision. Some questions already have published answers.
+[Challenge](Challenge.lean) · [Proof](Solution.lean) · [Attribution](formalization.yaml)
 
-**Start with [results](RESULTS.md), [the index of all 825 declarations](index.csv), or [the verification log](checks/replay.log).** The index distinguishes proofs on paper, finite computations, standalone Lean checks, implications depending on external work and pending questions. A link to a pull request is a lead for review. It does not attest to correctness or acceptance.
+**The example belongs to [lukasimons](https://github.com/teorth/equational_theories/issues/1538).** This branch provides a self-contained Lean verification of the order-377 example, prepared with Codex for AItoBit. [Another formalization](https://github.com/teorth/equational_theories/pull/1544) uses a smaller carrier. We claim neither priority nor minimality.
 
-## Progress on 15 December 2026
+The question in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/Other/EquationalTheories_677_255.lean) asks whether every finite magma satisfying Equation 677 also satisfies Equation 255. The answer is negative. The compared theorem exhibits a binary operation on exactly 377 elements. Its first conjunct says that $y⋄(x⋄((y⋄x)⋄y))=x$ for every ordered pair. Its second says that $((x⋄x)⋄x)⋄x=x$ fails for at least one input. These formulas require no associativity, cancellation or identity.
 
-Twenty entries have a proposed mathematical answer in this notebook. Eight are affirmative and twelve are negative. These include previously known answers. Another 35 have partial results or first-pass notes, and 770 remain pending. The 20 answers have varying levels of verification. No entry is presented as newly certified in the upstream Mathlib build.
+## How to audit
 
-## Collections
-
-| Collection | Statements | With notes or results | Pending |
-|---|---:|---:|---:|
-| [Green's Open Problems](catalog/GreensOpenProblems/README.md) | 127 | 5 | 122 |
-| [Hilbert Problems](catalog/HilbertProblems/README.md) | 2 | 0 | 2 |
-| [Kourovka Notebook](catalog/Kourovka/README.md) | 18 | 18 | 0 |
-| [LittProblems](catalog/LittProblems/README.md) | 2 | 0 | 2 |
-| [MathOverflow](catalog/Mathoverflow/README.md) | 13 | 13 | 0 |
-| [Millennium Prize Problems](catalog/Millennium/README.md) | 9 | 0 | 9 |
-| [OpenQuantumProblems](catalog/OpenQuantumProblems/README.md) | 32 | 0 | 32 |
-| [Other](catalog/Other/README.md) | 16 | 1 | 15 |
-| [Papers](catalog/Paper/README.md) | 82 | 0 | 82 |
-| [Wikipedia](catalog/Wikipedia/README.md) | 365 | 1 | 364 |
-| [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 14 | 14 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 3 | 128 |
-| **Total** | **825** | **55** | **770** |
-
-## Reproduce
-
-Install the version of Lean specified in `lean-toolchain`, Python 3.11 or newer and a C++17 compiler. From this directory run
+Read the 17-line challenge first. The proof module defines a total operation from packed integers and proves a generic lemma extending checks over consecutive intervals. The kernel checks 47 blocks of eight rows and a final row. Coverage of the full rectangle follows by induction. Input zero produces the successive left-associated products 27, 11 and 50, so it violates the second law.
 
 ```sh
 lake build
-python3 check_index.py
-sh verify.sh
+python3 recheck.py
+printf 'import Solution\n#print axioms E677.finite_countermodel\n' | lake env lean --stdin
 ```
 
-The standalone project uses only Lean 4.16.0 and its bundled libraries. The table certificate for entry 209 takes several minutes on a clean build. The scripts use the Python standard library, a C++ compiler, sha256sum and POSIX shell tools. Keep Python assertions enabled. [Named audit reports](checks/) record axiom dependencies and source digests. The Lean files in the build contain no proof placeholders or added axioms. The upstream project uses Lean 4.34.1 with Mathlib. It was not built here. The optional example connecting the finite magma to the upstream namespace is outside this build.
-
-## Reading the index
-
-- **lean-negative** gives a kernel-checked counterexample to the universal finite-cardinality formulation.
-- **specialized-negative** gives a Lean counterexample at fixed parameters and a written reduction from the source question.
-- **written-positive** and **written-negative** indicate written mathematical arguments. Some components are separately verified.
-- **finite-negative** uses exhaustive finite computation with a proof explaining the search.
-- **external-negative** uses a theorem from the literature and a local proof of the deduction.
-- **first-pass** and **partial** record reductions, tests, special cases or obstacles. **pending** means no conclusion has been established in this project.
-
-The [independent report](Research/work-referee/README.md) examines eleven of the cases. The bibliography and PR cross-check are selective. No systematic full-text review of 100 papers has been completed. The upstream tags and numerical IDs should be kept separate when comparing with a later export.
-
-[Sources and license notices](NOTICE.md)
+The challenge contains the single deliberate placeholder used for statement comparison. The proof imports no challenge code and has no proof gaps. The separate Python replay reconstructs all rows, checks the table digest, verifies all 142,129 pairs and finds 275 failures of Equation 255. It is not a trusted part of the proof. The public preflight workflow is distinct from registration in Palomar.

@@ -1,8 +1,0 @@
-*.olean
-*.ilean
-*.olean.*
-.lake/
-__pycache__/
-*.pyc
-check707
-replay.json

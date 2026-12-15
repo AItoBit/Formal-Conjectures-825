@@ -1,5 +1,8 @@
-{"version": "1.1.0",
- "packagesDir": ".lake/packages",
- "packages": [],
- "name": "«formal-conjectures-825»",
- "lakeDir": ".lake"}
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [],
+  "name": "FiniteMagma377",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

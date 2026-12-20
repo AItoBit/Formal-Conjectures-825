@@ -25,6 +25,16 @@ jobs:
       - name: Check lemmas
         run: |
           set -eo pipefail
+          cat >status.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
+          +++ b/FormalConjectures/Wikipedia/SelfAvoidingWalk.lean
+          @@ -49,3 +49,3 @@
+           - [OEIS A001412](https://oeis.org/A001412) — SAWs on the simple cubic lattice $\mathbb{Z}^3$
+          -- [OEIS A001413](https://oeis.org/A001413) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
+          +- [OEIS A010575](https://oeis.org/A010575) — SAWs on the four-dimensional hypercubic lattice $\mathbb{Z}^4$
+           -/
+          ENDPATCH
+          git apply status.patch
           lake --wfail build FormalConjectures.Wikipedia.SelfAvoidingWalk
           cat >Check.lean <<'ENDCODE'
           import FormalConjectures.Wikipedia.SelfAvoidingWalk
@@ -42,6 +52,8 @@ jobs:
               ext p
               obtain ⟨u, p⟩ := p
               cases p <;> simp [SimpleGraph.Walk.isPath_def]
+              rintro rfl
+              simp
             rw [numSAWFrom, he, Set.ncard_singleton]
           
           theorem isolated (n : ℕ) (hn : 0 < n) : cN 0 n = 0 := by
@@ -60,7 +72,6 @@ jobs:
             apply Tendsto.limUnder_eq
             refine tendsto_const_nhds.congr' ?_
             filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-            change (0 : ℝ) = (cN 0 n : ℝ) ^ (1 / (n : ℝ))
             rw [isolated n hn, Nat.cast_zero, Real.zero_rpow (by positivity)]
           
           #print axioms emptyWalk

@@ -1,0 +1,62 @@
+name: Check Tail
+on:
+  push:
+    branches: ['checks/089-tail']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.LychrelNumbers
+          cat >Tail.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.LychrelNumbers
+          
+          /-! Exact tail reduction with the initial palindrome check retained. -/
+          
+          namespace Batch089
+          
+          open LychrelNumbers
+          
+          theorem tail_iff (n : ℕ) :
+              IsLychrel10 n ↔ ¬ IsPalindrome10 n ∧ IsLychrel10 (lychrelStep n) := by
+            constructor
+            · intro h
+              exact ⟨h 0, fun k => h (k + 1)⟩
+            · rintro ⟨h, ht⟩ (_ | k)
+              · exact h
+              · exact ht k
+          
+          theorem collision (m n : ℕ) (hm : ¬ IsPalindrome10 m) (hn : ¬ IsPalindrome10 n)
+              (e : lychrelStep m = lychrelStep n) : IsLychrel10 m ↔ IsLychrel10 n := by
+            rw [tail_iff m, tail_iff n, e]
+            exact and_congr (iff_of_true hm hn) Iff.rfl
+          
+          theorem seed : IsLychrel10 196 ↔ IsLychrel10 295 := by
+            apply collision <;> decide
+          
+          #print axioms tail_iff
+          #print axioms collision
+          #print axioms seed
+          
+          end Batch089
+          LEAN
+          lake env lean -DwarningAsError=true Tail.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

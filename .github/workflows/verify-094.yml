@@ -56,7 +56,9 @@ jobs:
           theorem singleton (h : Prediction) (a : ℝ) (ha : a ≠ 0) :
               Tendsto (normalized a a) atTop (nhds 0) := by
             have hn : (0 : ℝ) ∉ Set.Icc a a := fun hc => ha (le_antisymm hc.1 hc.2)
-            simpa [hn] using h a a le_rfl
+            have ht := h a a le_rfl
+            rw [ite_eq_right hn] at ht
+            simpa using ht
           
           #print axioms positive
           #print axioms diagonal

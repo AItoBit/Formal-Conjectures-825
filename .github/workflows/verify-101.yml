@@ -23,7 +23,7 @@ jobs:
               (h : 43 ≤ 3 * deletions + special) (j : 9 * special ≤ 22 * additions) :
               15 ≤ deletions + additions := by omega
           
-          theorem paley (red blue : Nat) (r : 8 ≤ red) (b : 8 ≤ blue)
+          theorem paley (red blue : Nat) (r : 8 ≤ red)
               (h : red ≤ 9 → blue ≤ 1 + 5) (k : blue ≤ 9 → red ≤ 1 + 5) :
               20 ≤ red + blue := by omega
           

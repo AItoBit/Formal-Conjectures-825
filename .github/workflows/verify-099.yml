@@ -1,0 +1,80 @@
+name: Check Transfer
+on:
+  push:
+    branches: ['checks/099-transfer']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.PostCorrespondenceProblem
+          cat >Transfer.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.PostCorrespondenceProblem
+          import Mathlib.Data.List.GetD
+          
+          /-! Transfer from the bounded-index predicate of Halava and Salo. -/
+          namespace Batch099
+          open PostCorrespondenceProblem
+          
+          abbrev Tiles := List (List Bool × List Bool)
+          
+          def boundedFour (ps : Tiles) : Prop :=
+            ps.length = 4 ∧ ∃ js : List (Fin ps.length), js ≠ [] ∧
+              js.flatMap (fun i => (ps.get i).1) = js.flatMap (fun i => (ps.get i).2)
+          
+          theorem liftList (n : ℕ) (xs : List ℕ) (h : ∀ i ∈ xs, i < n) :
+              ∃ ys : List (Fin n), ys.map Fin.val = xs := by
+            induction xs with
+            | nil => exact ⟨[], rfl⟩
+            | cons i xs ih =>
+              obtain ⟨ys, e⟩ := ih (fun j hj => h j ((List.mem_cons.mpr (Or.inr hj))))
+              exact ⟨⟨i, h i List.mem_cons_self⟩ :: ys, by simp [e]⟩
+          
+          theorem same : HasFixedSizePCPSolution 4 = boundedFour := by
+            funext ps
+            apply propext
+            unfold HasFixedSizePCPSolution HasPCPSolution boundedFour
+            apply and_congr_right
+            intro _
+            constructor
+            · rintro ⟨xs, ne, ok, e⟩
+              obtain ⟨ys, rfl⟩ := liftList _ xs ok
+              refine ⟨ys, fun h => ne (by rw [h]; rfl), ?_⟩
+              simpa only [List.flatMap_map, List.getD_eq_get] using e
+            · rintro ⟨ys, ne, e⟩
+              refine ⟨ys.map Fin.val, fun h => ne (List.map_eq_nil_iff.mp h), ?_, ?_⟩
+              · intro i hi
+                obtain ⟨j, _, rfl⟩ := List.mem_map.mp hi
+                exact j.isLt
+              · simpa only [List.flatMap_map, List.getD_eq_get] using e
+          
+          theorem transfer (h : ¬ ComputablePred boundedFour) :
+              ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
+            rw [same]
+            exact h
+          
+          #print axioms liftList
+          #print axioms same
+          #print axioms transfer
+          end Batch099
+          LEAN
+          lake env lean -DwarningAsError=true Transfer.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

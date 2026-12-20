@@ -14,6 +14,12 @@ jobs:
           repository: google-deepmind/formal-conjectures
           ref: eba4bb653e77d345ced35adab1a25d20ca460701
           persist-credentials: false
+      - name: Check out the compatibility patch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: port-source
+          persist-credentials: false
       - name: Install Lean toolchain manager
         run: |
           set -eo pipefail
@@ -33,6 +39,9 @@ jobs:
           trap 'rm -rf "$tmpdir"' EXIT
           curl -fsSL "https://raw.githubusercontent.com/tadamcz/mean-value-problem/15e07155da81c4bff042981aa031575f2896e341/MeanValueProblem/Resolutions/MeanValueProblem.lean" -o "$tmpdir/Replay.lean"
           test "$(git hash-object "$tmpdir/Replay.lean")" = "3f8bde13027409c48ac69a6d1f0390257de1377a"
+          # Apply only tactic-level edits to the Apache-2.0 upstream proof.
+          patch="$GITHUB_WORKSPACE/port-source/.github/patches/smale-lean-4.34.1.patch"
+          (cd "$tmpdir"; git apply --no-index --check "$patch"; git apply --no-index "$patch")
           cat >>"$tmpdir/Replay.lean" <<'LEAN'
           
           namespace Batch092
@@ -50,4 +59,6 @@ jobs:
           LEAN
           lake env lean "$tmpdir/Replay.lean" | tee "$tmpdir/log"
           test "$(grep -c 'depends on axioms' "$tmpdir/log")" -eq 2
+          grep -Fx "'MeanValueProblem.mean_value_problem.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]" "$tmpdir/log"
+          grep -Fx "'Batch092.exact_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]" "$tmpdir/log"
           ! grep -E 'sorryAx|native_decide|admit' "$tmpdir/log"

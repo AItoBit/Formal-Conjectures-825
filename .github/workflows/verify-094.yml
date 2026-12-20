@@ -1,0 +1,68 @@
+name: Check Intervals
+on:
+  push:
+    branches: ['checks/094-intervals']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.MontgomeryPairCorrelationConjecture
+          cat >Intervals.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.MontgomeryPairCorrelationConjecture
+          
+          /-! Specializations of the interval prediction, treating zero separately. -/
+          
+          namespace Batch094
+          
+          open MontgomeryPairCorrelationConjecture Filter
+          open scoped Classical
+          
+          noncomputable def normalized (a b T : ℝ) : ℝ :=
+            (zetaPairCorrelationCount T a b : ℝ) / ((T / (2 * Real.pi)) * Real.log T)
+          
+          def Prediction : Prop :=
+            ∀ a b : ℝ, a ≤ b →
+              Tendsto (normalized a b) atTop
+                (nhds ((∫ u in a..b, guePairKernel u) + if (0 : ℝ) ∈ Set.Icc a b then 1 else 0))
+          
+          theorem positive (h : Prediction) (a b : ℝ) (ha : 0 < a) (hab : a < b) :
+              Tendsto (normalized a b) atTop (nhds (∫ u in a..b, guePairKernel u)) := by
+            have hn : (0 : ℝ) ∉ Set.Icc a b := fun hc => (not_le_of_gt ha) hc.1
+            simpa only [ite_eq_right hn, add_zero] using h a b hab.le
+          
+          theorem diagonal (h : Prediction) :
+              Tendsto (normalized 0 0) atTop (nhds 1) := by
+            simpa using h 0 0 le_rfl
+          
+          theorem singleton (h : Prediction) (a : ℝ) (ha : a ≠ 0) :
+              Tendsto (normalized a a) atTop (nhds 0) := by
+            have hn : (0 : ℝ) ∉ Set.Icc a a := fun hc => ha (le_antisymm hc.1 hc.2)
+            simpa [hn] using h a a le_rfl
+          
+          #print axioms positive
+          #print axioms diagonal
+          #print axioms singleton
+          
+          end Batch094
+          LEAN
+          lake env lean -DwarningAsError=true Intervals.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

@@ -49,7 +49,7 @@ jobs:
               obtain ⟨p, hp, hn⟩ := h.exists_gt N
               refine ⟨p, hn.le, ?_⟩
               change (mersenne p).Prime at hp
-              rw [jump, if_pos hp]
+              rw [jump, ite_eq_left hp]
               omega
             · intro h hf
               obtain ⟨N, hN⟩ := hf.bddAbove
@@ -57,7 +57,7 @@ jobs:
               by_cases hm : (mersenne p).Prime
               · have hle : p ≤ N := hN (show p ∈ {p : ℕ | (mersenne p).Prime} from hm)
                 omega
-              · rw [jump, if_neg hm] at hj
+              · rw [jump, ite_eq_right hm] at hj
                 omega
           
           #print axioms jump

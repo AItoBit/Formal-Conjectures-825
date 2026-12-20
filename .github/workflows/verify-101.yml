@@ -1,0 +1,35 @@
+name: Check Cuts
+on:
+  push:
+    branches: ['checks/101-cuts']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check standalone lemmas
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.34.1
+          cat >Cuts.lean <<'LEAN'
+          import Std
+          
+          /-! Numerical implications of the separately checked Ramsey incidence bounds. -/
+          namespace Batch101
+          theorem circulant (deletions additions special : Nat)
+              (h : 43 ≤ 3 * deletions + special) (j : 9 * special ≤ 22 * additions) :
+              15 ≤ deletions + additions := by omega
+          
+          theorem paley (red blue : Nat) (r : 8 ≤ red) (b : 8 ≤ blue)
+              (h : red ≤ 9 → blue ≤ 1 + 5) (k : blue ≤ 9 → red ≤ 1 + 5) :
+              20 ≤ red + blue := by omega
+          
+          #print axioms circulant
+          #print axioms paley
+          end Batch101
+          LEAN
+          $HOME/.elan/bin/lean -DwarningAsError=true Cuts.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

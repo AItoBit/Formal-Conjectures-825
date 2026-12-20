@@ -1,0 +1,75 @@
+name: Check Order
+on:
+  push:
+    branches: ['checks/091-order']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.MarkovNumbers
+          cat >Order.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.MarkovNumbers
+          
+          /-! Any two different sorted solutions at a fixed maximum are incomparable. -/
+          
+          namespace Batch091
+          
+          open MarkovNumbers
+          
+          private theorem crossing {a b x y c : ℕ} (h : IsMarkovTriple a b c)
+              (k : IsMarkovTriple x y c) (ha : a ≤ x) (hb : b ≤ y) (hne : a < x ∨ b < y) : False := by
+            obtain ⟨pa, ab, bc, e⟩ := h
+            obtain ⟨_, xy, yc, f⟩ := k
+            obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le ha
+            obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hb
+            have hc : 0 < c := by omega
+            have u : 2 * a + i + c ≤ 3 * (b * c) := by
+              have m := Nat.mul_le_mul_right c (show 1 ≤ b by omega)
+              omega
+            have v : 2 * b + j + c ≤ 3 * ((a + i) * c) := by
+              have m := Nat.mul_le_mul_right c (show 1 ≤ a + i by omega)
+              omega
+            have pos := Nat.mul_pos (show 0 < i + j by omega) hc
+            linarith only [e, f, Nat.mul_le_mul_right i u, Nat.mul_le_mul_right j v, pos]
+          
+          theorem incomparable {a b x y c : ℕ} (h : IsMarkovTriple a b c)
+              (k : IsMarkovTriple x y c) :
+              (a = x ∧ b = y) ∨ (a < x ∧ y < b) ∨ (x < a ∧ b < y) := by
+            have p := crossing h k
+            have q := crossing k h
+            by_cases ha : a ≤ x
+            · by_cases hb : b ≤ y
+              · have r := p ha hb
+                omega
+              · by_cases hx : x ≤ a
+                · exact (q hx (by omega) (by omega)).elim
+                · omega
+            · by_cases hy : y ≤ b
+              · exact (q (by omega) hy (by omega)).elim
+              · omega
+          
+          #print axioms incomparable
+          
+          end Batch091
+          LEAN
+          lake env lean -DwarningAsError=true Order.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

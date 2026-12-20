@@ -37,7 +37,7 @@ jobs:
           
           theorem even_drop (n : ℕ) (hn : 1 < n) (he : Even n) :
               0 < jugglerStep n ∧ jugglerStep n < n := by
-            rw [jugglerStep, if_pos he, ← Real.sqrt_eq_rpow]
+            simp only [jugglerStep, he, ↓reduceIte, ← Real.sqrt_eq_rpow]
             have hr : (1 : ℝ) < n := by exact_mod_cast hn
             have hp : (0 : ℝ) < n := by linarith
             constructor
@@ -45,7 +45,7 @@ jobs:
                 simpa using Real.sqrt_le_sqrt hr.le
               exact Nat.le_floor (by simpa using h)
             · apply (Nat.floor_lt (Real.sqrt_nonneg _)).mpr
-              apply (Real.sqrt_lt hp.le hp).mpr
+              apply (Real.sqrt_lt hp.le hp.le).mpr
               nlinarith
           
           theorem odd_descent_iff :

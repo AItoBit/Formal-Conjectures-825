@@ -1,0 +1,69 @@
+name: Check Centered
+on:
+  push:
+    branches: ['checks/084-centered']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ecc6eb8fff91580c0a16ad135adae1d1323b2c35
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.Kakeya
+          cat >Centered.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.Kakeya
+          
+          /-! Transfer from centered segments, with dimension one handled separately. -/
+          
+          namespace Centered084
+          
+          open AffineMap MeasureTheory Kakeya
+          
+          abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
+          
+          def Centered {n : ℕ} (S : Set (E n)) : Prop :=
+            ∀ v : E n, ‖v‖ = 1 → ∃ x : E n,
+              {y | ∃ t ∈ Set.Icc (-(1/2 : ℝ)) (1/2), y = x + t • v} ⊆ S
+          
+          theorem center {n : ℕ} {S : Set (E n)} (hs : IsKakeya S) : Centered S := by
+            intro v hv
+            obtain ⟨a, ha⟩ := hs v hv
+            refine ⟨a + (1/2 : ℝ) • v, ?_⟩
+            rintro y ⟨t, ⟨ht, ht'⟩, rfl⟩
+            apply ha
+            refine ⟨1/2 + t, ⟨by linarith, by linarith⟩, ?_⟩
+            simp only [lineMap_apply, vsub_eq_sub, vadd_eq_add, add_sub_cancel_left, add_smul]
+            abel
+          
+          theorem transfer
+              (ext : ∀ n : ℕ, 2 ≤ n → ∀ S : Set (E n), Centered S → dimH S = n)
+              (n : ℕ) (hn : 0 < n) : KakeyaSetConjectureDim n := by
+            by_cases h : n = 1
+            · subst n
+              exact kakeya_1d
+            intro S hs
+            exact ext n (by omega) S (center hs)
+          
+          #print axioms center
+          #print axioms transfer
+          
+          end Centered084
+          LEAN
+          lake env lean -DwarningAsError=true Centered.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

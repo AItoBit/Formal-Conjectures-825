@@ -1,0 +1,79 @@
+name: Check Descent
+on:
+  push:
+    branches: ['checks/084-descent']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ecc6eb8fff91580c0a16ad135adae1d1323b2c35
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.JugglerConjecture
+          cat >Descent.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.JugglerConjecture
+          
+          /-! Reduce the target to positive descent from odd starting points. -/
+          
+          namespace Batch084
+          
+          open JugglerConjecture
+          
+          theorem even_drop (n : ℕ) (hn : 1 < n) (he : Even n) :
+              0 < jugglerStep n ∧ jugglerStep n < n := by
+            rw [jugglerStep, if_pos he, ← Real.sqrt_eq_rpow]
+            have hr : (1 : ℝ) < n := by exact_mod_cast hn
+            have hp : (0 : ℝ) < n := by linarith
+            constructor
+            · have h : (1 : ℝ) ≤ Real.sqrt n := by
+                simpa using Real.sqrt_le_sqrt hr.le
+              exact Nat.le_floor (by simpa using h)
+            · apply (Nat.floor_lt (Real.sqrt_nonneg _)).mpr
+              apply (Real.sqrt_lt hp.le hp).mpr
+              nlinarith
+          
+          theorem odd_descent_iff :
+              (∀ n : ℕ, 0 < n → ∃ m : ℕ, jugglerStep^[m] n = 1) ↔
+              (∀ n : ℕ, 1 < n → Odd n → ∃ m : ℕ,
+                0 < jugglerStep^[m] n ∧ jugglerStep^[m] n < n) := by
+            constructor
+            · intro h n hn _
+              obtain ⟨m, hm⟩ := h n (by omega)
+              exact ⟨m, by rw [hm]; omega⟩
+            · intro h n
+              induction n using Nat.strong_induction_on with
+              | h n ih =>
+                intro hn
+                by_cases h1 : n = 1
+                · exact ⟨0, h1⟩
+                have hgt : 1 < n := by omega
+                obtain ⟨m, hm, hl⟩ : ∃ m : ℕ, 0 < jugglerStep^[m] n ∧ jugglerStep^[m] n < n := by
+                  rcases Nat.even_or_odd n with he | ho
+                  · exact ⟨1, even_drop n hgt he⟩
+                  · exact h n hgt ho
+                obtain ⟨k, hk⟩ := ih _ hl hm
+                exact ⟨k + m, by rw [Function.iterate_add_apply]; exact hk⟩
+          
+          #print axioms even_drop
+          #print axioms odd_descent_iff
+          
+          end Batch084
+          LEAN
+          lake env lean -DwarningAsError=true Descent.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

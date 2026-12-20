@@ -1,0 +1,55 @@
+name: Check Fixed
+on:
+  push:
+    branches: ['checks/090-fixed']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.Mandelbrot
+          cat >Fixed.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.Mandelbrot
+          
+          /-! Quadratic fixed-point parameters, including the strict multiplier cutoff. -/
+          
+          namespace Batch090
+          
+          open Mandelbrot Function
+          
+          theorem fixed_iff (z c : ℂ) :
+              IsAttractingCycle (fun x : ℂ ↦ x ^ 2 + c) 1 z ↔ c = z - z ^ 2 ∧ ‖2 * z‖ < 1 := by
+            have hd : HasDerivAt (fun x : ℂ ↦ x ^ 2 + c) (2 * z) z := by
+              simpa using ((hasDerivAt_id' z).pow 2).add_const c
+            simp only [IsAttractingCycle, IsPeriodicPt, IsFixedPt, iterate_one]
+            constructor
+            · rintro ⟨_, h, _, h'⟩
+              rw [hd.deriv] at h'
+              exact ⟨by linear_combination h, h'⟩
+            · rintro ⟨h, h'⟩
+              exact ⟨by decide, by linear_combination h, hd.differentiableAt, by rw [hd.deriv]; exact h'⟩
+          
+          #print axioms fixed_iff
+          
+          end Batch090
+          LEAN
+          lake env lean -DwarningAsError=true Fixed.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

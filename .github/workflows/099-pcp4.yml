@@ -1,0 +1,39 @@
+name: Replay Halava and Salo
+on:
+  push:
+    branches: ['checks/099-pcp4']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: vosalo/PCP4
+          ref: 15e38c39a5ce707abebb2a83b83517276df372f1
+          persist-credentials: false
+          path: four
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: HalavaVesa/lean-pcp5
+          ref: f9dc84a294db60f3e624551de1ca24baa7fc84e7
+          path: five
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        working-directory: five
+        run: lake exe cache get
+      - name: Replay companion and audit
+        working-directory: four
+        run: |
+          set -eo pipefail
+          python3 replay_companion.py ../five ./source-build --jobs 3
+          PCP5_LEAN_PATH="$(cat source-build/lean-path.txt)" bash check.sh ../five | tee result.log
+          grep ordinary_four_solvable_not_computable result.log

@@ -1,0 +1,33 @@
+name: Check Digits
+on:
+  push:
+    branches: ['checks/d085-digits']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ecc6eb8fff91580c0a16ad135adae1d1323b2c35
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.KeithNumber
+          cat >Digits.lean <<'LEAN'
+          cat: workdir/batches/d085/Digits.lean: No such file or directory
+          LEAN
+          lake env lean -DwarningAsError=true Digits.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

@@ -1,0 +1,58 @@
+name: Check Envelope
+on:
+  push:
+    branches: ['checks/111-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: f631cfca0a560cfd22d4805c7eae26338ece7f56
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.SparseRuler
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.SparseRuler
+          
+          /-! Quadratic envelope for both orientations of Wichmann's construction. -/
+          
+          namespace Batch111
+          open SparseRuler
+          
+          theorem envelope (r s : ℕ) :
+              3 * ((wichmannGaps r s).sum : ℤ) + 2 + (2 * (r : ℤ) + 1 - s)^2 =
+                ((wichmannGaps r s).length + 1 : ℤ) * ((wichmannGaps r s).length + 2 : ℤ) := by
+            rw [wichmannGaps_length, wichmannGaps_sum]
+            push_cast
+            ring
+          
+          theorem excludes (g : List ℕ)
+              (h : ((g.length : ℤ) + 1) * (g.length + 2 : ℤ) < 3 * (g.sum : ℤ) + 2) :
+              ¬ ∃ r s, g = wichmannGaps r s ∨ g = (wichmannGaps r s).reverse := by
+            rintro ⟨r,s,hg | hg⟩
+            · rw [hg] at h
+              linarith [envelope r s, sq_nonneg (2 * (r : ℤ) + 1 - s)]
+            · rw [hg, List.length_reverse, List.sum_reverse] at h
+              linarith [envelope r s, sq_nonneg (2 * (r : ℤ) + 1 - s)]
+          
+          #print axioms envelope
+          #print axioms excludes
+          end Batch111
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

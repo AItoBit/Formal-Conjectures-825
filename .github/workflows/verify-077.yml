@@ -29,13 +29,14 @@ jobs:
           cat >Front.lean <<'LEAN'
           import FormalConjectures.Wikipedia.Gilbreath
           
+          /-! The second column and a finite triangle certificate for Gilbreath. -/
+          
           namespace Batch077
           open Gilbreath
           
           theorem step (k : ℕ) (h : d k 0 = 1) :
               d (k+1) 0 = 1 ↔ d k 1 = 0 ∨ d k 1 = 2 := by
-            rw [d, h]
-            change Int.natAbs ((d k 1 : ℤ) - 1) = 1 ↔ _
+            simp only [d, h]
             omega
           
           theorem front :

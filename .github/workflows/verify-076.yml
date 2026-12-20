@@ -33,8 +33,8 @@ jobs:
           
           namespace Batch076
           
-          def flint (n : ℕ) : ℝ := 1 / (((n : ℝ) + 1)^3 * Real.sin (n + 1)^2)
-          def cookson (n : ℕ) : ℝ := 1 / (((n : ℝ) + 1)^3 * Real.cos (n + 1)^2)
+          noncomputable def flint (n : ℕ) : ℝ := 1 / (((n : ℝ) + 1)^3 * Real.sin (n + 1)^2)
+          noncomputable def cookson (n : ℕ) : ℝ := 1 / (((n : ℝ) + 1)^3 * Real.cos (n + 1)^2)
           
           theorem no_zero (n : ℕ) : Real.sin (2 * ((n : ℝ) + 1)) ≠ 0 := by
             intro h
@@ -65,7 +65,9 @@ jobs:
           theorem transfer
               (h : Summable (fun n : ℕ => 1 / (((n + 1 : ℕ) : ℝ)^3 * Real.sin (n + 1 : ℕ)^2))) :
               Summable (fun n : ℕ => 1 / ((((n + 1) : ℝ)^3) * (Real.cos (n + 1)^2))) := by
-            have hf : Summable flint := by simpa [flint] using h
+            have hf : Summable flint := by
+              unfold flint
+              simpa only [Nat.cast_add, Nat.cast_one] using h
             have hi : Function.Injective (fun n : ℕ => 2 * n + 1) := by
               intro a b hab
               dsimp at hab

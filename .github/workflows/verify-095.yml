@@ -1,0 +1,51 @@
+name: Check Moved
+on:
+  push:
+    branches: ['checks/095-moved']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.NonInnerAutomorphism
+          cat >Moved.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.NonInnerAutomorphism
+          
+          /-! Sufficient criterion using motion of a central element. -/
+          namespace Batch095
+          
+          theorem moved_center {G : Type*} [Group G] {p : ℕ} (hp : p.Prime)
+              (φ : MulAut G) (hpow : φ ^ p = 1)
+              (z : G) (hz : z ∈ Subgroup.center G) (hm : φ z ≠ z) :
+              φ ∉ (MulAut.conj (G := G)).range ∧ orderOf φ = p := by
+            have hn : φ ∉ (MulAut.conj (G := G)).range := by
+              rintro ⟨g, rfl⟩
+              apply hm
+              rw [MulAut.conj_apply, Subgroup.mem_center_iff.mp hz g, mul_inv_cancel_right]
+            exact ⟨hn, (NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff hp hn).mpr hpow⟩
+          
+          #print axioms NonInnerAutomorphism.nonInner_orderOf_eq_prime_iff
+          #print axioms moved_center
+          
+          end Batch095
+          LEAN
+          lake env lean -DwarningAsError=true Moved.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

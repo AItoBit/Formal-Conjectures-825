@@ -59,7 +59,8 @@ jobs:
             by_cases ha : a ≤ x
             · by_cases hb : b ≤ y
               · have r := p ha hb
-                omega
+                exact Or.inl ⟨le_antisymm ha (le_of_not_gt (fun hlt => r (.inl hlt))),
+                  le_antisymm hb (le_of_not_gt (fun hlt => r (.inr hlt)))⟩
               · by_cases hx : x ≤ a
                 · exact (q hx (by omega) (by omega)).elim
                 · omega

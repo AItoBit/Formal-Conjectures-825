@@ -28,6 +28,9 @@ jobs:
           lake --wfail build FormalConjectures.Wikipedia.HasseWeil
           cat >Audit.lean <<'LEAN'
           import FormalConjectures.Wikipedia.HasseWeil
+          
+          /-! Check dependencies of both Hasse-Weil API lemmas. -/
+          
           #print axioms HasseWeil.HasMeromorphicContinuation.order_eq
           #print axioms HasseWeil.HasMeromorphicContinuation.exists_analytic_iff
           LEAN

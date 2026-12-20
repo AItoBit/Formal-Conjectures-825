@@ -29,6 +29,8 @@ jobs:
           cat >Check.lean <<'ENDCODE'
           import FormalConjectures.Wikipedia.Selfridge
           
+          /-! Seven pairwise coprime parts of Fermat number 12 and a conditional decrease. -/
+          
           namespace Batch107
           open Selfridge
           set_option maxHeartbeats 1500000

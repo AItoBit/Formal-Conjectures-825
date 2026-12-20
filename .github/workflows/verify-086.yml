@@ -29,6 +29,8 @@ jobs:
           cat >Gap.lean <<'LEAN'
           import FormalConjectures.Wikipedia.LehmerMahlerMeasureProblem
           
+          /-! Two infimum criteria for the Lehmer questions. -/
+          
           namespace Batch086
           
           open Polynomial LehmerMahlerMeasureProblem

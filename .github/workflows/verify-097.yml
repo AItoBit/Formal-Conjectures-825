@@ -51,7 +51,7 @@ jobs:
                 simp [adj.ne.symm, add_mul]
               by_cases he : u = v
               · subst u
-                simp only [if_neg hw, if_true, add_zero]
+                simp only [hw, eq_self, ↓reduceIte, add_zero]
                 rw [← add_mul, Nat.sub_add_cancel hv]
               simp [he, hw]
             have hs := congrArg (fun g : V → ℕ => ∑ u, g u) (funext point)

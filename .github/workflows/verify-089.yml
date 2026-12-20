@@ -50,7 +50,12 @@ jobs:
             exact and_congr (iff_of_true hm hn) Iff.rfl
           
           theorem seed : IsLychrel10 196 ↔ IsLychrel10 295 := by
-            apply collision <;> decide
+            apply collision
+            · unfold IsPalindrome10
+              decide
+            · unfold IsPalindrome10
+              decide
+            · decide
           
           #print axioms tail_iff
           #print axioms collision

@@ -1,0 +1,56 @@
+name: Check Support
+on:
+  push:
+    branches: ['checks/093-support']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.Mersenne
+          cat >Support.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.Mersenne
+          
+          /-! A support criterion for the squarefreeness question at prime exponents. -/
+          
+          namespace Batch093
+          
+          theorem support_iff {p : ℕ} (hp : p.Prime) :
+              Squarefree (mersenne p) ↔
+                ∀ q : ℕ, q.Prime → q ∣ mersenne p → ¬ IsWieferichPrime q := by
+            rw [Nat.squarefree_iff_prime_squarefree]
+            constructor
+            · intro h q hq hd hw
+              have hs := (Mersenne.sq_dvd_mersenne_iff_isWieferichPrime hp hq hd).mpr hw
+              exact h q hq (by simpa only [pow_two] using hs)
+            · intro h q hq hs
+              have hd : q ∣ mersenne p := dvd_trans (dvd_mul_right q q) hs
+              apply h q hq hd
+              apply (Mersenne.sq_dvd_mersenne_iff_isWieferichPrime hp hq hd).mp
+              rwa [pow_two]
+          
+          #print axioms Mersenne.sq_dvd_mersenne_iff_isWieferichPrime
+          #print axioms support_iff
+          
+          end Batch093
+          LEAN
+          lake env lean -DwarningAsError=true Support.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

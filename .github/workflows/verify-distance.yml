@@ -1,0 +1,34 @@
+name: Verify the two rational-distance formulations
+on:
+  push:
+    branches: ['checks/erdos-212-desai']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: AItoBit/formal-conjectures
+          ref: 11df40c4ffa27dd3af15f827b51109ba2a4de544
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Build only the two modules with warnings as errors
+        run: lake --wfail build 'FormalConjectures.ErdosProblems.«212»' FormalConjectures.Wikipedia.ErdosUlamProblem
+      - name: Check the equivalence and the conditional reduction
+        run: |
+          set -eo pipefail
+          lake env lean DistanceAudit.lean | tee audit.log
+          grep -F 'DistanceAudit.formulations' audit.log
+          grep -F 'DistanceAudit.negative_of_containment' audit.log
+          grep -F 'DistanceAudit.complex_negative_of_containment' audit.log
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler|warning:' audit.log; then exit 1; fi

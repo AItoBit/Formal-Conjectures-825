@@ -1,0 +1,102 @@
+name: Check both status proposals
+on:
+  push:
+    branches: ['checks/103-status']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          cat >566-status.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean
+          +++ b/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean
+          @@ -25,3 +25,3 @@
+           over a field of characteristic zero admits one. In positive characteristic this is known over a
+          -perfect field in dimension at most three, and is open from dimension four on. Perfectness of $k$
+          +perfect field in all dimensions by the anonymous Lean development [Anon26]. Perfectness of $k$
+           cannot be dropped from the statement in this form: over an imperfect field it fails already in
+          @@ -32,2 +32,4 @@
+           * [Wikipedia](https://en.wikipedia.org/wiki/Resolution_of_singularities)
+          +* [Anon26] Anonymous, [Resolutions](https://www.math.ias.edu/~bhatt/resolutions/),
+          +  Lean sources posted by B. Bhatt and J. Kollár on 6 December 2026.
+           * [Hir1964] H. Hironaka, Resolution of singularities of an algebraic variety over a field of
+          @@ -100,6 +102,8 @@
+           
+          -This is open from dimension four on; see [Hau2010]. Perfectness of $k$ is needed for the
+          +See [Anon26], theorem `Desingularization.resolutionOverPerfectField`, and the
+          +[comparison with this statement](https://github.com/CBirkbeck/resolutionOfSingularities/blob/35194a3ea0eb25d45fab281b61c0c5dab68ecfb7/Verification/FormalConjecturesResolution.lean).
+          +Perfectness of $k$ is needed for the
+           conclusion as stated; see `exists_not_hasResolution_of_not_perfectField`.
+           -/
+          -@[category research open, AMS 14]
+          +@[category research solved, AMS 14]
+           theorem resolution_of_singularities (k : Type u) [Field k] [PerfectField k] (p : ℕ)
+          @@ -129,4 +133,4 @@
+           Noetherian quasi-excellent scheme of dimension at most three in any characteristic. That theorem
+          -gives an everywhere regular source, which over a perfect field is the same as a smooth one. The
+          -problem is open in positive characteristic from dimension four on.
+          +gives an everywhere regular source, which over a perfect field is the same as a smooth one. See
+          +[Anon26] for the higher-dimensional result over perfect fields.
+           -/
+          ENDPATCH
+          git apply 566-status.patch
+          cat >567-570-status.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Wikipedia/RiemannZetaValues.lean
+          +++ b/FormalConjectures/Wikipedia/RiemannZetaValues.lean
+          @@ -48,4 +48,7 @@
+           $\zeta(7)$ is irrational.
+          +
+          +See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
+          +Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+           -/
+          -@[category research open, AMS 11 33]
+          +@[category research solved, AMS 11 33]
+           theorem irrational_seven : ∃ x, Irrational x ∧ riemannZeta 7 = x := by
+          @@ -55,4 +58,7 @@
+           $\zeta(9)$ is irrational.
+          +
+          +See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
+          +Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+           -/
+          -@[category research open, AMS 11 33]
+          +@[category research solved, AMS 11 33]
+           theorem irrational_nine : ∃ x, Irrational x ∧ riemannZeta 9 = x := by
+          @@ -62,4 +68,7 @@
+           $\zeta(11)$ is irrational.
+          +
+          +See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
+          +Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+           -/
+          -@[category research open, AMS 11 33]
+          +@[category research solved, AMS 11 33]
+           theorem irrational_eleven : ∃ x, Irrational x ∧ riemannZeta 11 = x := by
+          @@ -69,4 +78,7 @@
+           $\zeta(2n + 1)$ is irrational for any $n\in\mathbb{N}^{+}$.
+          +
+          +See OpenAI, [Algebraic independence of odd zeta values](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026),
+          +Theorem 1.1, and the [Lean proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean).
+           -/
+          -@[category research open, AMS 11 33]
+          +@[category research solved, AMS 11 33]
+           theorem irrational_odd (n : ℕ) (hn : 0 < n) :
+          ENDPATCH
+          git apply 567-570-status.patch
+          lake --wfail build FormalConjectures.Wikipedia.RiemannZetaValues FormalConjectures.Wikipedia.ResolutionOfSingularities

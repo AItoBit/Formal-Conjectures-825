@@ -1,0 +1,53 @@
+name: Check Endpoint
+on:
+  push:
+    branches: ['checks/115-endpoint-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d1f24e8a56277eeeba6224a1bca763a4774d2f7a
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.Transcendental
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.Transcendental
+          
+          /-! Exact conditional transfer from the external sum-and-product challenge. -/
+          
+          namespace Batch115
+          
+          theorem endpoints
+              (h : AlgebraicIndependent (algebraicClosure ℚ ℂ)
+                ![↑(Real.exp 1 + Real.pi), (↑(Real.exp 1 * Real.pi) : ℂ)]) :
+              Transcendental ℚ (Real.exp 1 + Real.pi) ∧
+                Transcendental ℚ (Real.exp 1 * Real.pi) := by
+            have ha : AlgebraicIndependent ℚ ![Real.exp 1 + Real.pi, Real.exp 1 * Real.pi] := by
+              apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
+              convert h.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective using 1
+              ext i
+              fin_cases i <;> rfl
+            exact ⟨ha.transcendental 0, ha.transcendental 1⟩
+          
+          #print axioms endpoints
+          
+          end Batch115
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

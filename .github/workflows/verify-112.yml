@@ -1,0 +1,53 @@
+name: Check Radicals
+on:
+  push:
+    branches: ['checks/112-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: f631cfca0a560cfd22d4805c7eae26338ece7f56
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.SquareRootSum
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.SquareRootSum
+          
+          /-! Exact changes of inputs for the two square-root comparison predicates. -/
+          
+          namespace Batch112
+          open PolyTime
+          
+          theorem single (l : List ℕ) (t : ℕ) :
+              squareRootSum l t = squareRootSumTwoSided l [t ^ 2] := by
+            simp [squareRootSum, squareRootSumTwoSided, Real.sqrt_sq (Nat.cast_nonneg t)]
+          
+          theorem padding (l r : List ℕ) :
+              squareRootSumTwoSided (4 :: l) (1 :: 1 :: r) = squareRootSumTwoSided l r := by
+            have h : Real.sqrt 4 = 2 := by
+              rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
+            have e (x : ℝ) : 1 + (1 + x) = 2 + x := by ring
+            simp [squareRootSumTwoSided, h, e]
+          
+          #print axioms single
+          #print axioms padding
+          end Batch112
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

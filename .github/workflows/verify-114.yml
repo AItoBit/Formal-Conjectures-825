@@ -1,0 +1,68 @@
+name: Check Minimum
+on:
+  push:
+    branches: ['checks/114-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d1f24e8a56277eeeba6224a1bca763a4774d2f7a
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.Taxicab
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.Taxicab
+          
+          /-! Passing from candidate multisets to genuine minima for taxicab problems. -/
+          
+          namespace Batch114
+          
+          open Taxicab
+          
+          theorem minimum_iff (k m n : ℕ) :
+              (∃ x : ℕ, IsTaxicabFor k m n x) ↔ ∃ x : ℕ, IsTaxicabFor' k m n x := by
+            classical
+            constructor
+            · rintro ⟨x, hx⟩
+              exact ⟨x, hx.1⟩
+            · intro h
+              exact ⟨Nat.find h, Nat.find_spec h, fun _ hy => Nat.find_min' h hy⟩
+          
+          theorem lower_multiplicity {k m n r : ℕ} (hr : r ≤ n)
+              (h : ∃ x : ℕ, IsTaxicabFor k m n x) :
+              ∃ y : ℕ, IsTaxicabFor k m r y := by
+            obtain ⟨x, S, hS, hsum⟩ := (minimum_iff k m n).mp h
+            exact (minimum_iff k m r).mpr ⟨x, S, hr.trans hS, hsum⟩
+          
+          theorem fifth_equivalence :
+              (∃ n : ℕ, n ≥ 2 ∧ (∃ x : ℕ, IsTaxicabFor 5 2 n x)) ↔
+                ∃ x : ℕ, IsTaxicabFor 5 2 2 x := by
+            constructor
+            · rintro ⟨n, hn, h⟩
+              exact lower_multiplicity hn h
+            · exact fun h => ⟨2, le_rfl, h⟩
+          
+          #print axioms minimum_iff
+          #print axioms lower_multiplicity
+          #print axioms fifth_equivalence
+          
+          end Batch114
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

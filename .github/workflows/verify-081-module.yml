@@ -1,0 +1,40 @@
+name: Check hyperperfect module
+on:
+  push:
+    branches: ['checks/081-module']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: AItoBit/formal-conjectures
+          ref: a05a02c58a7874bf0aaf82b9a90b8ba6a2ce6f86
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.HyperperfectNumber
+          cat >Audit.lean <<'LEAN'
+          import FormalConjectures.Wikipedia.HyperperfectNumber
+          
+          /-! Check the dependencies of the parameter and compatibility lemmas. -/
+          
+          #print axioms HyperperfectNumber.IsHyperperfect.parameter_lt
+          #print axioms HyperperfectNumber.infinitely_many_of_unbounded
+          #print axioms HyperperfectNumber.infinitely_many_of_minoli_bear
+          #print axioms HyperperfectNumber.not_minoli_bear_of_mccranie
+          LEAN
+          lake env lean -DwarningAsError=true Audit.lean | tee output.log
+          ! grep -E 'sorryAx|admit|native_decide' output.log

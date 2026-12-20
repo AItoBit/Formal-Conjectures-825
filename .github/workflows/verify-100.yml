@@ -31,6 +31,8 @@ jobs:
           -- PrimorialPrime.isPrimorialPrime_prime_and_infinite_imp (Apache 2.0).
           import FormalConjectures.Wikipedia.PrimorialPrime
           
+          /-! Infinitude of the union of composite primorial neighbours, split by sign. -/
+          
           namespace Batch100
           open PrimorialPrime
           

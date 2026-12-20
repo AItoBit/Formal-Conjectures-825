@@ -37,7 +37,7 @@ jobs:
           
           theorem parameter_lt {k n : ℕ} (h : IsHyperperfect k n) : k < n := by
             obtain ⟨_, hn, he⟩ := h
-            set t := (∑ d ∈ n.properDivisors, d) - 1 at he
+            set t := (∑ d ∈ n.properDivisors, d) - 1
             have ht : 0 < t := by
               by_contra! h0
               rw [show t = 0 by omega, Nat.mul_zero] at he

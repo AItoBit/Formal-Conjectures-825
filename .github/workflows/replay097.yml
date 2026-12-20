@@ -1,0 +1,38 @@
+name: Replay Appozai and Wildberger
+on:
+  push:
+    branches: ['checks/097-bridge']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: TWildberger/graham-pebbling-conjecture
+          ref: 952f7f06e4f2cf7b19f1e1f8e8947ba80430d05e
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          ! grep -nwE 'sorry|admit|native_decide|axiom|unsafe' Solution.lean GrahamPebbling/{Balance,Model,PlayBalance,WordGraph,ProductLoss,FactorPrice,Main,Bridge}.lean
+          lake build Solution
+          cat >Replay.lean <<'LEAN'
+          import Solution
+          #print axioms PebblingNumberConjecture.pebbling_number_conjecture
+          #print axioms PebblingNumberConjecture.bipartite_square_unbounded_excess
+          #print axioms PebblingNumberConjecture.appozai_2026_bipartite_square_theorem
+          #print axioms PebblingNumberConjecture.pebblingNumber_mem_admissible
+          LEAN
+          lake env lean Replay.lean | tee output.log
+          ! grep -E 'sorryAx|ofReduceBool|admit|native_decide' output.log

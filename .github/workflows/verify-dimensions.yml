@@ -62,4 +62,7 @@ jobs:
           end Batch072
           LEAN
           lake env lean -DwarningAsError=true Dimensions.lean | tee dimensions.log
+          grep -F 'Batch072.unbounded_iff' dimensions.log
+          grep -F 'Batch072.restrictSides' dimensions.log
+          grep -F 'Batch072.four_required' dimensions.log
           ! grep -E 'sorryAx|admit|native_decide' dimensions.log

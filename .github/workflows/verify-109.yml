@@ -35,6 +35,7 @@ jobs:
           
           namespace Batch109
           
+          set_option maxHeartbeats 1000000 in
           theorem member : Nat.IsSierpinskiNumber 271129 := by
             refine ⟨by decide, fun n => ⟨?_, ?_⟩⟩
             · have h : 1 ≤ 2 ^ n := Nat.one_le_pow n 2 (by norm_num)
@@ -50,8 +51,14 @@ jobs:
               have hdvd : d ∣ 271129 * 2 ^ n + 1 :=
                 Nat.modEq_zero_iff_dvd.mp (((e.mul_left 271129).add_right 1).trans
                   (Nat.modEq_zero_iff_dvd.mpr h))
+              have small : 1 < d ∧ d ≤ 241 := by fin_cases hd <;> decide
+              have big : 241 < 271129 * 2 ^ n + 1 := by
+                have hpow : 1 ≤ 2 ^ n := Nat.one_le_pow n 2 (by norm_num)
+                omega
               intro hp
-              rcases hp.eq_one_or_self_of_dvd d hdvd with h1 | h1 <;> fin_cases hd <;> omega
+              rcases hp.eq_one_or_self_of_dvd d hdvd with h1 | h1
+              · exact small.1.ne' h1
+              · exact (small.2.trans_lt big).ne h1
           
           theorem primeMember : Nat.IsSierpinskiNumber 271129 ∧ Nat.Prime 271129 :=
             ⟨member, by norm_num⟩

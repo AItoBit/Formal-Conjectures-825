@@ -1,0 +1,61 @@
+name: Check Citations
+on:
+  push:
+    branches: ['checks/105status-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: e93ae72c224b7bcab07254724846a14fb5a1ee9e
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          cat >status.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Wikipedia/Schanuel.lean
+          +++ b/FormalConjectures/Wikipedia/Schanuel.lean
+          @@ -35,6 +35,9 @@
+           $\mathbb{Q}$, the field extension $\mathbb{Q}(z_1, ..., z_n, e^{z_1}, ..., e^{z_n})$
+           has transcendence degree at least $n$ over $\mathbb{Q}$.
+          +
+          +See OpenAI, [Schanuel's conjecture](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026),
+          +and the [Lean proof](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean).
+           -/
+          -@[category research open, AMS 11 33]
+          +@[category research solved, AMS 11 33]
+           theorem schanuel_conjecture (n : ℕ) (z : Fin n → ℂ) (h : LinearIndependent ℚ z) :
+               n ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (cexp ∘ z))) := by
+          --- a/FormalConjectures/Wikipedia/ScholzConjecture.lean
+          +++ b/FormalConjectures/Wikipedia/ScholzConjecture.lean
+          @@ -40,8 +40,12 @@
+           for every positive integer $n$, the addition-chain length of $2^n - 1$ is at most
+           $n - 1 + \ell(n)$.
+          +
+          +Qiyuan (Alex) Gu gives a counterexample in
+          +[A counterexample to the Scholz conjecture on addition chains](https://hexagonmath.org/pdf/2612.02444v1),
+          +Theorem 1.2. See also the [Lean development](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/tree/400d6934f8a3b71d0b8cd8f4d62c8e46788cbdd0/scholz-conjecture/lean).
+           -/
+          -@[category research open, question, AMS 11 68]
+          +@[category research solved, question, AMS 11 68]
+           theorem scholz_conjecture :
+          -    ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+          +    ¬ ∀ (n : ℕ), 0 < n → ℓ(2 ^ n - 1) ≤ n - 1 + ℓ(n) := by
+             sorry
+           
+          ENDPATCH
+          git apply status.patch
+          lake --wfail build FormalConjectures.Wikipedia.Schanuel FormalConjectures.Wikipedia.ScholzConjecture

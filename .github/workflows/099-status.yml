@@ -1,0 +1,43 @@
+name: Validate four-pair status change
+on:
+  push:
+    branches: ['checks/099-status']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: eba4bb653e77d345ced35adab1a25d20ca460701
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          git apply --unidiff-zero <<'PATCH'
+          --- a/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+          +++ b/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+          @@ -164,3 +164,6 @@
+          -/-- Is the Post correspondence problem for $4$ pairs of words decidable? -/
+          -@[category research open, question, AMS 3 68]
+          -theorem pcp_four_decidable : ComputablePred (HasFixedSizePCPSolution 4) := by
+          +/-- Is the Post correspondence problem for $4$ pairs of words decidable?
+          +
+          +No. Halava and Salo, [The Post Correspondence Problem with Four Pairs](https://arxiv.org/abs/2612.09469),
+          +Theorem 1, prove undecidability even for four distinct pairs of nonempty binary words. -/
+          +@[category research solved, question, AMS 3 68]
+          +theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
+          PATCH
+          git diff --check
+          lake --wfail build FormalConjectures.Wikipedia.PostCorrespondenceProblem

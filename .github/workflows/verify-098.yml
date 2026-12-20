@@ -50,7 +50,7 @@ jobs:
               tetrahedral a + tetrahedral (a + 2 * b) =
                 2 * tetrahedral (a + b) + (a + b + 1) * b ^ 2 := by
             apply Nat.eq_of_mul_eq_mul_left (show 0 < 6 by decide)
-            rw [mul_add, six, six, mul_add, mul_left_comm 6 2, six]
+            rw [mul_add 6, six, six, mul_add 6 (2 * tetrahedral (a + b)), mul_left_comm 6 2, six]
             ring
           
           theorem witness (a b c d t : ℕ) :

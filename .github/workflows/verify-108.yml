@@ -1,0 +1,61 @@
+name: Check Split
+on:
+  push:
+    branches: ['checks/108-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: daa7111b30e488af33b96f5d0b11922a2a83d446
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+          lake --wfail build FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.SierpinskiEgyptianFractionConjecture
+          
+          /-! A divisor-pair certificate for the remaining Sierpiński cases. -/
+          
+          namespace Batch108
+          open SierpinskiEgyptianFractionConjecture
+          
+          theorem split (n x a b k t r : ℕ) (hn : 0 < n) (hx : 0 < x)
+              (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) (ht : 0 < t)
+              (hr : 5 * x = n + r) (hp : n * x = a * b * k) (hs : r * t = a + b) :
+              HasSierpinskiDecomposition n := by
+            refine ⟨x, b * k * t, a * k * t, hx, Nat.mul_pos (Nat.mul_pos hb hk) ht,
+              Nat.mul_pos (Nat.mul_pos ha hk) ht, ?_⟩
+            have hr' : 5 * (x : ℚ) = n + r := by exact_mod_cast hr
+            have hp' : (n : ℚ) * x = a * b * k := by exact_mod_cast hp
+            have hs' : (r : ℚ) * t = a + b := by exact_mod_cast hs
+            push_cast
+            rw [add_assoc]
+            calc
+              (5 : ℚ) / n = 1 / x + r / ((n : ℚ) * x) := by
+                field_simp
+                linear_combination hr'
+              _ = _ := by
+                rw [hp']
+                congr 1
+                field_simp
+                linear_combination hs'
+          
+          #print axioms split
+          end Batch108
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

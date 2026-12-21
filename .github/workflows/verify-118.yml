@@ -53,7 +53,7 @@ jobs:
               exact (isAlgebraic_one (R := ℚ) (A := ℂ)).sub (ha.mul ha)
             apply ht
             rw [Complex.exp_mul_I]
-            first | exact hc.add (ha.mul hi) | exact hc.add (hi.mul ha)
+            exact hc.add (ha.mul hi)
           
           theorem at_e (ht : Transcendental ℚ (Complex.exp ((Real.exp 1 : ℂ) * Complex.I))) :
               Transcendental ℚ (Real.sin (Real.exp 1)) :=

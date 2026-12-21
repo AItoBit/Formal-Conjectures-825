@@ -171,12 +171,15 @@ The following rows have an argument or counterexample. These results include rep
 | [707](catalog/Arxiv/707.md) | finite-negative | [Two independent exhaustive implementations refute the claim using nine-mark rulers.](Research/work-golomb/README.md) |
 | [712](catalog/Arxiv/712.md) | external-negative | [Atashbar refutes the universal assertion with constant imbalance one.](batches/126/712.md) |
 | [713](catalog/Arxiv/713.md) | external-negative | [Atashbar’s one-extra-worker refutation and separate exact moment tests.](batches/126/713.md) |
+| [719](catalog/Arxiv/719.md) | external-positive | [Jack Ryan’s external proof and comparison of the exact statement, without local rebuild.](batches/127/719.md) |
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 127](batches/127/README.md) · Rational witnesses for all 15 single deletions, three other partial results and an external affirmative answer at 719.
 
 [Batch 126](batches/126/README.md) · Two external refutations by Tohid Atashbar from one example, plus three partial results.
 

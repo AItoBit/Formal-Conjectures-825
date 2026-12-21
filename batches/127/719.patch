@@ -1,0 +1,14 @@
+--- a/FormalConjectures/Arxiv/2106.03214/StabilizerRank.lean
++++ b/FormalConjectures/Arxiv/2106.03214/StabilizerRank.lean
+@@ -201,6 +201,10 @@
+ super-polynomial lower-bound problem in [Peleg–Shpilka–Volk, Sections 1.1 and 1.5]. Its
+ normalization and its Clifford-equivalent $H$-state formulation have the same rank.
++
++Jack Ryan proves an exponential lower bound in
++[Ryan, Theorem 1.1](https://hexagonmath.org/pdf/2612.01669v1).
++See also [Liu and Zhou, Theorem 1](https://arxiv.org/abs/2612.02236).
+ -/
+-@[category research open, question, AMS 15 81]
++@[category research solved, question, AMS 15 81]
+ theorem superpolynomial_stabilizer_rank :
+     ∀ d C : ℕ, ∃ N : ℕ, ∀ n ≥ N, ∀ r : ℕ,

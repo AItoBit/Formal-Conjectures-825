@@ -1,0 +1,81 @@
+name: Check Krzyz reference
+on:
+  push:
+    branches: ['checks/142a-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          cat > /tmp/krzyz.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Arxiv/2611.00397/KrzyzConjecture.lean
+          +++ b/FormalConjectures/Arxiv/2611.00397/KrzyzConjecture.lean
+          @@ -23,12 +23,15 @@
+           
+           If $f$ is holomorphic on the unit disc, bounded in modulus by one, and has no zeros, then Krzyż's
+           conjecture says that every Taylor coefficient of positive order has modulus at most $2 / e$. The
+          -bound is attained by $\exp(-(1 - z^n) / (1 + z^n))$. The conjecture is known for the first few
+          -coefficients, and the cited paper treats the seventh.
+          +bound is attained by $\exp(-(1 - z^n) / (1 + z^n))$. Xie treats the seventh coefficient.
+          +Mira proves the bound for every positive order, including the equality cases.
+           
+           *Reference:* [arxiv/2611.00397](https://arxiv.org/abs/2611.00397)
+           **Krzyż's conjecture for the seventh coefficient**
+           by *Xiaohui Xie*
+          +
+          +[The Krzyż coefficient conjecture via an inverse phase](https://hexagonmath.org/2612.01694v1)
+          +by *Mira*. The paper credits OpenAI’s GPT-6 models in Codex for the mathematical arguments.
+           -/
+           
+           @[expose] public section
+          @@ -36,8 +39,11 @@
+           namespace Arxiv.«2611.00397»
+           
+           /-- **Krzyż's conjecture.** A zero-free holomorphic function on the unit disc bounded by one has
+          -all Taylor coefficients of positive order bounded in modulus by $2 / e$. -/
+          -@[category research open, AMS 30]
+          +all Taylor coefficients of positive order bounded in modulus by $2 / e$.
+          +
+          +See [Mira, Theorem 1](https://hexagonmath.org/pdf/2612.01694v1#page=1).
+          +-/
+          +@[category research solved, AMS 30]
+           theorem krzyz_conjecture {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
+               (hbound : ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1)
+               (hne : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+          ENDPATCH
+          git apply /tmp/krzyz.patch
+          lake --wfail build FormalConjectures/Arxiv/2611.00397/KrzyzConjecture.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Arxiv.«2611.00397».KrzyzConjecture
+          
+          /-! Compare the two coefficient conventions. -/
+          namespace Research825
+          
+          theorem coeff_norm (f : ℂ → ℂ) (n : ℕ) :
+              ‖iteratedDeriv n f 0 / (n.factorial : ℂ)‖ =
+                ‖iteratedDeriv n f 0‖ / n.factorial := by
+            simp [norm_div]
+          
+          #print axioms coeff_norm
+          end Research825
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

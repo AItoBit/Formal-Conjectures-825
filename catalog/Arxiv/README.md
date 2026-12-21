@@ -30,11 +30,11 @@
 | [718](718.md) | `Arxiv.1907.12482.every_ryser_design_type_one` | partial |
 | [719](719.md) | `Arxiv.2106.03214.StabilizerRank.superpolynomial_stabilizer_rank` | external-positive |
 | [720](720.md) | `Arxiv.2107.12475.CollatzLike` | partial |
-| [721](721.md) | `Arxiv.2110.04263.multiplicative_persistence_conjecture` | pending |
-| [722](722.md) | `NowhereDenseSpectralSet.exists_nowhereDense_spectralSet` | pending |
-| [723](723.md) | `SpectralSetProduct.isSpectral_right_of_product_of_convexBody` | pending |
-| [724](724.md) | `Arxiv.2210.16661.golomb_taylor_conjecture` | pending |
-| [725](725.md) | `Arxiv.2211.10788.infinitely_many_lucas_fibonacci_sum_primes` | pending |
+| [721](721.md) | `Arxiv.2110.04263.multiplicative_persistence_conjecture` | partial |
+| [722](722.md) | `NowhereDenseSpectralSet.exists_nowhereDense_spectralSet` | partial |
+| [723](723.md) | `SpectralSetProduct.isSpectral_right_of_product_of_convexBody` | partial |
+| [724](724.md) | `Arxiv.2210.16661.golomb_taylor_conjecture` | partial |
+| [725](725.md) | `Arxiv.2211.10788.infinitely_many_lucas_fibonacci_sum_primes` | partial |
 | [726](726.md) | `Arxiv.2211.15847.continuous_periodic_tiling_conjecture_dim_two` | pending |
 | [727](727.md) | `Arxiv.id2303_01089.conjecture_1_3` | pending |
 | [728](728.md) | `Arxiv.2303.02349.no_perfect_code_twice_prime` | pending |

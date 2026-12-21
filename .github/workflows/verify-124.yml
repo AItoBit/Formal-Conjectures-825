@@ -26,7 +26,7 @@ jobs:
         run: |
           set -eo pipefail
 
-          lake --wfail build FormalConjectures.Arxiv.1003.1454.BaseSequences FormalConjectures.Arxiv.1102.5727.CostasArray32
+          lake --wfail build FormalConjectures/Arxiv/1003.1454/BaseSequences.lean FormalConjectures/Arxiv/1102.5727/CostasArray32.lean
           cat >Check.lean <<'ENDCODE'
           import FormalConjectures.Arxiv.«1003.1454».BaseSequences
           import FormalConjectures.Arxiv.«1102.5727».CostasArray32

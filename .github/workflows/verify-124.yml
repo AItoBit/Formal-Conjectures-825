@@ -1,0 +1,63 @@
+name: Check Finite
+on:
+  push:
+    branches: ['checks/124-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Arxiv.1003.1454.BaseSequences FormalConjectures.Arxiv.1102.5727.CostasArray32
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Arxiv.«1003.1454».BaseSequences
+          import FormalConjectures.Arxiv.«1102.5727».CostasArray32
+          
+          /-! A base sequence witness and a restriction on equal sums of dots. -/
+          namespace Batch124
+          
+          theorem length_four : Arxiv.«1003.1454».IsBaseSequence 4
+              [1,1,1,-1,1] [1,1,1,-1,-1] [1,1,-1,1] [1,1,-1,1] := by
+            decide
+          
+          open Arxiv.«1102.5727»
+          
+          theorem unique_sum {n : ℕ} {f : Equiv.Perm (Fin n)} (hf : IsCostas f)
+              {i j k l : Fin n} (hij : i ≤ j) (hkl : k ≤ l)
+              (hx : i.val + j.val = k.val + l.val)
+              (hy : (f i).val + (f j).val = (f k).val + (f l).val) :
+              i = k ∧ j = l := by
+            rcases lt_trichotomy i k with h | h | h
+            · have eq : displacement f i k = displacement f l j := by
+                apply Prod.ext <;> dsimp [displacement] <;> omega
+              obtain ⟨e, _⟩ := hf i k l j h (by omega) eq
+              omega
+            · exact ⟨h, by omega⟩
+            · have eq : displacement f k i = displacement f j l := by
+                apply Prod.ext <;> dsimp [displacement] <;> omega
+              obtain ⟨e, _⟩ := hf k i j l h (by omega) eq
+              omega
+          
+          #print axioms length_four
+          #print axioms unique_sum
+          end Batch124
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

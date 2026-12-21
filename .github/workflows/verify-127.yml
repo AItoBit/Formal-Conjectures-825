@@ -30,6 +30,7 @@ jobs:
           cat >Check.lean <<'ENDCODE'
           import FormalConjectures.Arxiv.«1907.12482».RyserDesign
           
+          /-! A necessary block size constraint for a Type-1 Ryser design. -/
           namespace Batch127
           open Arxiv.«1907.12482»
           open scoped symmDiff

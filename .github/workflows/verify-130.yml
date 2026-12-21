@@ -1,0 +1,51 @@
+name: Check Return
+on:
+  push:
+    branches: ['checks/130-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures/Arxiv/2312.06629/IteratedPrimeMaps.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Arxiv.«2312.06629».IteratedPrimeMaps
+          
+          /-! A divisibility constraint on periodic points. -/
+          namespace Batch130
+          open Arxiv.«2312.06629»
+          
+          theorem oneDrop (k p a d : ℕ) (hp : p.Prime) (hkpos : 0 < k)
+              (h : p + d * k = a * p) (h1 : (p+k).Prime) : p ∣ d := by
+            have hdiv : p ∣ d * k := by
+              have hh : p ∣ p + d*k := by rw [h]; exact dvd_mul_left p a
+              exact (Nat.dvd_add_right (dvd_refl p)).mp hh
+            rcases hp.dvd_mul.mp hdiv with hpd | hpk
+            · exact hpd
+            have he := (Nat.prime_dvd_prime_iff_eq hp h1).mp (dvd_add (dvd_refl p) hpk)
+            have hk : k = 0 := by omega
+            omega
+          
+          #print axioms oneDrop
+          end Batch130
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

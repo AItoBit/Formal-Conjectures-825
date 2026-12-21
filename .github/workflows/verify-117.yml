@@ -1,0 +1,62 @@
+name: Check Tower
+on:
+  push:
+    branches: ['checks/117-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.Transcendental
+          set -eu
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Kuberwastaken/pitower/03856a37b4fe7c3a4d21386b8a7139925884c83a/PiTower.lean -o PiTower.lean
+          echo "3334a09c769ae12346f6e2684a640bd50099e67fc32f69a51125d4768dc9f9cc  PiTower.lean" | sha256sum -c -
+          lake env lean -o PiTower.olean PiTower.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.Transcendental
+          import PiTower
+          
+          /-! Conditional real projections from Kuberwastaken/pitower at 03856a37. -/
+          
+          namespace Batch117
+          
+          open Real
+          
+          theorem tower_targets
+              (h : ∀ (n : ℕ) (z : Fin n → ℂ), LinearIndependent ℚ z →
+                n ≤ Algebra.trdeg ℚ
+                  (IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))) :
+              Transcendental ℚ (π ^ (π ^ π)) ∧
+              Transcendental ℚ (π ^ (π ^ (π ^ π))) ∧
+              (¬ ∃ (n : ℤ), π ^ π ^ π ^ π = n) ∧ Transcendental ℚ (log π) := by
+            have ha := PiTower.algebraicIndependent_five h
+            refine ⟨ha.transcendental 3, ha.transcendental 4, ?_, ha.transcendental 0⟩
+            rintro ⟨n, hn⟩
+            exact PiTower.pi_pow_pi_pow_pi_pow_pi_ne_int h n hn
+          
+          #print axioms PiTower.algebraicIndependent_five
+          #print axioms PiTower.pi_pow_pi_pow_pi_pow_pi_ne_int
+          #print axioms tower_targets
+          
+          end Batch117
+          ENDCODE
+          lake env bash -c 'LEAN_PATH=.:$LEAN_PATH lean -DwarningAsError=true Check.lean'

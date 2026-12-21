@@ -1,0 +1,71 @@
+name: Check BlockSizes
+on:
+  push:
+    branches: ['checks/127-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures/Arxiv/1907.12482/RyserDesign.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Arxiv.«1907.12482».RyserDesign
+          
+          namespace Batch127
+          open Arxiv.«1907.12482»
+          open scoped symmDiff
+          
+          theorem sizes {v lam : ℕ} {D : Finset (Finset (Fin v))}
+              (h : IsRyserDesign lam D) (ht : IsTypeOne D) :
+              ∃ A ∈ D, A.card ≠ 2 * lam ∧ ∀ B ∈ D, B ≠ A → B.card = 2 * lam := by
+            obtain ⟨A, ha, k, l, hs⟩ := ht
+            have ha' : A.card = k := hs.2.2.2.1 A (Finset.mem_image.mpr ⟨A, ha, by simp⟩)
+            have aux : ∀ B ∈ D, B ≠ A → B.card = 2 * lam := by
+              intro B hb hne
+              have hh : (A ∆ B).card = k :=
+                hs.2.2.2.1 _ (Finset.mem_image.mpr ⟨B, hb, by simp [hne]⟩)
+              have he : A ∆ B = (A ∪ B) \ (A ∩ B) := by
+                ext x
+                simp only [Finset.mem_symmDiff, Finset.mem_sdiff, Finset.mem_union, Finset.mem_inter]
+                tauto
+              have sub : A ∩ B ⊆ A ∪ B := by
+                intro x hx
+                exact Finset.mem_union_left _ (Finset.mem_inter.mp hx).1
+              rw [he, Finset.card_sdiff_of_subset sub] at hh
+              have hsub := Finset.card_le_card sub
+              have hi := h.2.2.2.1 A ha B hb (Ne.symm hne)
+              have hu := Finset.card_union_add_card_inter A B
+              omega
+            refine ⟨A, ha, ?_, aux⟩
+            intro heq
+            have allB : ∀ B ∈ D, B.card = 2 * lam := by
+              intro B hb
+              by_cases hba : B = A
+              · rw [hba, heq]
+              · exact aux B hb hba
+            obtain ⟨B, hb, C, hc, hbc⟩ := h.2.2.2.2
+            exact hbc ((allB B hb).trans (allB C hc).symm)
+          
+          #print axioms sizes
+          end Batch127
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

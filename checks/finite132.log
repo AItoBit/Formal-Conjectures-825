@@ -1,0 +1,28 @@
+741 2 9 512 262144
+741 3 6 64 262144
+741 4 4 16 65536
+741 5 3 8 32768
+742 saturated 2 512
+742 saturated 12/5 2560
+742 saturated 5/2 11718750
+742 saturated 176/105 49516901511
+742 branches 1 4 16
+742 branches 6 4 34
+742 branches 25 4 50
+743 5 10 37 895 None
+743 6 9 15 32 [0, 0, 0, 1, 1, 1, 1, 1, 1]
+743 6 12 63 2692 None
+743 8 16 204 5854 None
+743 7 14 107 6016 None
+743 7 14 108 5764 None
+743 7 15 143 7348 None
+743 7 15 151 8077 None
+743 7 15 150 5764 None
+744 norm [409, 440, 1160] 1355433049 trial divisors through 36816 cubic splits
+745 2 2 connected min degree 2 1 twins 0 sparse 1 no cut 0
+745 2 3 connected min degree 2 1 twins 0 sparse 1 no cut 0
+745 2 4 connected min degree 2 1 twins 1 sparse 1 no cut 0
+745 3 3 connected min degree 2 34 twins 0 sparse 34 no cut 0
+745 3 4 connected min degree 2 217 twins 31 sparse 216 no cut 1
+745 4 4 connected min degree 2 7325 twins 965 sparse 7188 no cut 65
+745 subdivision 22 54

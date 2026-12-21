@@ -174,12 +174,15 @@ The following rows have an argument or counterexample. These results include rep
 | [719](catalog/Arxiv/719.md) | external-positive | [Jack Ryan’s external proof and comparison of the exact statement, without local rebuild.](batches/127/719.md) |
 | [731](catalog/Arxiv/731.md) | written-positive | [Proposed unboundedness proof by counting equal products of shifted primes.](batches/130/731.md) |
 | [735](catalog/Arxiv/735.md) | external-negative | [Du and Zhan’s 62-vertex counterexample reproduced by exact path enumeration.](batches/130/735.md) |
+| [741](catalog/Arxiv/741.md) | lean-negative | [Moser’s construction for coefficients 1 and 2 refutes the weighted statement in Lean.](batches/132/741.md) |
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 132](batches/132/README.md) · Lean verifies Moser's example against the universal weighted assertion. Four further results concern divisor sums, cycle weights, ramification and cuts.
 
 [Batch 131](batches/131/README.md) · A simple-group reduction and four partial bounds or reductions for Fiori's conjectures.
 

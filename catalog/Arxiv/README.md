@@ -50,11 +50,11 @@
 | [738](738.md) | `Arxiv.2404.02329.least_prime_lower` | partial |
 | [739](739.md) | `Arxiv.2404.02329.wagstaffRatio_limsup` | partial |
 | [740](740.md) | `Arxiv.2404.02329.wagstaffRatio_liminf` | partial |
-| [741](741.md) | `Arxiv.2405.01530.limsup_repCount_ge_one` | pending |
-| [742](742.md) | `Arxiv.2406.03497.wolke_conjecture` | pending |
-| [743](743.md) | `Arxiv.2407.01198.exists_cycle_weight_dvd` | pending |
-| [744](744.md) | `Arxiv.2408.12441.exists_extension_ramified_at_most_one_place` | pending |
-| [745](745.md) | `Arxiv.2409.17724.forest_cut_of_edges_lt` | pending |
+| [741](741.md) | `Arxiv.2405.01530.limsup_repCount_ge_one` | lean-negative |
+| [742](742.md) | `Arxiv.2406.03497.wolke_conjecture` | partial |
+| [743](743.md) | `Arxiv.2407.01198.exists_cycle_weight_dvd` | partial |
+| [744](744.md) | `Arxiv.2408.12441.exists_extension_ramified_at_most_one_place` | partial |
+| [745](745.md) | `Arxiv.2409.17724.forest_cut_of_edges_lt` | partial |
 | [746](746.md) | `Arxiv.2410.04024.no_maximal_clique_between` | pending |
 | [747](747.md) | `Arxiv.2412.12041.supernatural_primes` | pending |
 | [748](748.md) | `Arxiv.2412.12041.supernatural_primes_infinite` | pending |

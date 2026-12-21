@@ -1,0 +1,36 @@
+--- a/FormalConjectures/Arxiv/2405.01530/RepresentationFunctionLimsup.lean
++++ b/FormalConjectures/Arxiv/2405.01530/RepresentationFunctionLimsup.lean
+@@ -26,6 +26,7 @@
+ set with expected representation count $(1 - \varepsilon) \log n$ has $r(n) = 0$ infinitely often
+ almost surely) suggests that if $r_{A,h}(n) > 0$ for all large $n$, then
+-$\limsup_{n \to \infty} r_{A,h}(n) / \log n \ge 1$. This would strengthen the Erdős–Turán
+-conjecture that $r_{A,h}$ is unbounded for every additive basis $A$ of order $h$.
++$\limsup_{n \to \infty} r_{A,h}(n) / \log n \ge 1$. For unrestricted coefficients this fails
++at the pair $(1,2)$. This leaves the ordinary unweighted
++Erdős–Turán problem untouched.
+ 
+ *Reference:*
+@@ -49,10 +50,17 @@
+ /-- **Conjecture 1.6**: if `repCount b A n > 0` for all large `n`, then
+ `limsup repCount b A n / log n ≥ 1`. Stated without `limsup`: for every `c < 1`, the inequality
+-`c * log n < repCount b A n` holds for infinitely many `n`. -/
+-@[category research open, AMS 11]
+-theorem limsup_repCount_ge_one (h : ℕ) (hh : 2 ≤ h) (b : Fin h → ℕ) (hb : ∀ i, 0 < b i)
+-    (hgcd : Finset.univ.gcd b = 1) (A : Set ℕ) (hA : ∀ᶠ n in atTop, 0 < repCount b A n)
+-    (c : ℝ) (hc : c < 1) :
+-    ∃ᶠ n : ℕ in atTop, c * Real.log n < (repCount b A n : ℝ) := by
++`c * log n < repCount b A n` holds for infinitely many `n`.
++
++For the unrestricted weighted statement, take coefficients $(1,2)$ and let $A$ consist of
++the integers with only digits $0$ and $1$ in base four. Each base-four digit splits uniquely
++as $u+2v$ with $u,v \in \{0,1\}$, so the representation count is always one.
++
++*Reference:* L. Moser, An application of generating series, Math. Mag. 35 (1962), 37–38.
++See also [Kiss and Sándor, p. 2](https://arxiv.org/abs/2303.09878). -/
++@[category research solved, AMS 11]
++theorem limsup_repCount_ge_one :
++    ¬ ∀ (h : ℕ), 2 ≤ h → ∀ (b : Fin h → ℕ), (∀ i, 0 < b i) →
++      Finset.univ.gcd b = 1 → ∀ (A : Set ℕ), (∀ᶠ n in atTop, 0 < repCount b A n) →
++      ∀ c : ℝ, c < 1 → ∃ᶠ n : ℕ in atTop, c * Real.log n < (repCount b A n : ℝ) := by
+   sorry
+ 

@@ -1,0 +1,61 @@
+name: Check Threshold
+on:
+  push:
+    branches: ['checks/128-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures/Arxiv/2110.04263/MultiplicativePersistence.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Arxiv.«2110.04263».MultiplicativePersistence
+          
+          /-! Exact stopping test and obstruction in the image of the first step. -/
+          namespace Batch128
+          open Arxiv.«2110.04263»
+          
+          theorem threshold (n b : ℕ) :
+              (∃ i ≤ b, digitProduct^[i] n < 10) ↔ digitProduct^[b] n < 10 := by
+            constructor
+            · rintro ⟨i, hi, h⟩
+              obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hi
+              rw [Nat.add_comm i j, Function.iterate_add_apply]
+              have he := digit_product_eq_of_lt_ten h
+              rw [Function.iterate_fixed he j]
+              exact h
+            · exact fun h => ⟨b, le_rfl, h⟩
+          
+          theorem image_test :
+              (∀ n : ℕ, ∃ i ≤ 11, digitProduct^[i] n < 10) ↔
+                ∀ a ∈ Set.range digitProduct, digitProduct^[10] a < 10 := by
+            constructor
+            · rintro h _ ⟨n, rfl⟩
+              exact (threshold n 11).mp (h n)
+            · intro h n
+              exact (threshold n 11).mpr (h _ ⟨n, rfl⟩)
+          
+          #print axioms threshold
+          #print axioms image_test
+          end Batch128
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

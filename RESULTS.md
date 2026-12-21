@@ -178,10 +178,15 @@ The following rows have an argument or counterexample. These results include rep
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [756](catalog/Arxiv/756.md) | external-positive | [External general proof by agolkjaoi with AI assistance. Endpoint inspected and small distances replayed.](batches/134/756.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
+| [762](catalog/Arxiv/762.md) | external-positive | [Heddon gives the general degree-two answer.](batches/135/762.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
+| [766](catalog/Arxiv/766.md) | external-negative | [Han Wu’s counterexample replayed in Lean with the source definitions.](batches/135/766.md) |
+| [767](catalog/Arxiv/767.md) | external-positive | [External answer 2n−2 with an independent check for n=3.](batches/135/767.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 135](batches/135/README.md) · Three external answers, a quantitative grid argument and partial results on block extension and exponent classes.
 
 [Batch 134](batches/134/README.md) · External Frame–Stewart answer and four partial reviews.
 

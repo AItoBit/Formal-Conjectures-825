@@ -71,12 +71,12 @@
 | [759](759.md) | `Arxiv.2511.02892.homogeneous_colouring_bridgeless` | partial |
 | [760](760.md) | `Arxiv.2511.02892.ramsey_non_nested` | partial |
 | [761](761.md) | `Arxiv.2511.02892.ramsey_non_nested.variants.three_mul_sub_one` | partial |
-| [762](762.md) | `Arxiv.2511.02892.strong_colouring_cycles_four` | pending |
-| [763](763.md) | `Arxiv.2511.02892.strong_colouring_cycles_four.variants.two_mul` | pending |
-| [764](764.md) | `Arxiv.2601.09510.central_binom_four_or_nine` | pending |
+| [762](762.md) | `Arxiv.2511.02892.strong_colouring_cycles_four` | external-positive |
+| [763](763.md) | `Arxiv.2511.02892.strong_colouring_cycles_four.variants.two_mul` | partial |
+| [764](764.md) | `Arxiv.2601.09510.central_binom_four_or_nine` | partial |
 | [765](765.md) | `Arxiv.2602.02349.minimum_surface_box_unique` | specialized-negative |
-| [766](766.md) | `Arxiv.2603.04174.growthExponent_isBigO` | pending |
-| [767](767.md) | `Arxiv.2603.04909.properHatGuessingNumber_completeGraphMinusEdge` | pending |
+| [766](766.md) | `Arxiv.2603.04174.growthExponent_isBigO` | external-negative |
+| [767](767.md) | `Arxiv.2603.04909.properHatGuessingNumber_completeGraphMinusEdge` | external-positive |
 | [768](768.md) | `Arxiv.2603.13178.tlir_le_two` | pending |
 | [769](769.md) | `Arxiv.2603.16004.reverse_strategy_wins` | pending |
 | [770](770.md) | `Arxiv.2603.16004.second_player_wins` | pending |

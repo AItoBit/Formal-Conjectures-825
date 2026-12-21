@@ -78,7 +78,12 @@ jobs:
               have hd : modulus u < 3*|r v - r w| := by omega
               have hv' := hr v
               have hw' := hr w
-              split_ifs at e <;> omega
+              clear hs
+              rcases le_total (r v - r w) 0 with hneg | hpos
+              · rw [abs_of_nonpos hneg] at hd
+                split_ifs at e <;> omega
+              · rw [abs_of_nonneg hpos] at hd
+                split_ifs at e <;> omega
             simpa using hc.chromaticNumber_le
           
           #print axioms recurrence

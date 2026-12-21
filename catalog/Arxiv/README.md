@@ -45,11 +45,11 @@
 | [733](733.md) | `Arxiv.2402.04572.thomassen_chord_conjecture` | partial |
 | [734](734.md) | `Arxiv.2402.04572.harvey_conjecture` | partial |
 | [735](735.md) | `Arxiv.2402.04572.zhan_conjecture` | external-negative |
-| [736](736.md) | `Arxiv.2403.17783.quasiprimitive_intersecting_bound` | pending |
-| [737](737.md) | `Arxiv.2404.02329.least_prime_upper` | pending |
-| [738](738.md) | `Arxiv.2404.02329.least_prime_lower` | pending |
-| [739](739.md) | `Arxiv.2404.02329.wagstaffRatio_limsup` | pending |
-| [740](740.md) | `Arxiv.2404.02329.wagstaffRatio_liminf` | pending |
+| [736](736.md) | `Arxiv.2403.17783.quasiprimitive_intersecting_bound` | partial |
+| [737](737.md) | `Arxiv.2404.02329.least_prime_upper` | partial |
+| [738](738.md) | `Arxiv.2404.02329.least_prime_lower` | partial |
+| [739](739.md) | `Arxiv.2404.02329.wagstaffRatio_limsup` | partial |
+| [740](740.md) | `Arxiv.2404.02329.wagstaffRatio_liminf` | partial |
 | [741](741.md) | `Arxiv.2405.01530.limsup_repCount_ge_one` | pending |
 | [742](742.md) | `Arxiv.2406.03497.wolke_conjecture` | pending |
 | [743](743.md) | `Arxiv.2407.01198.exists_cycle_weight_dvd` | pending |

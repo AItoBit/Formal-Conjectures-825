@@ -1,0 +1,16 @@
+736 A5 60 59 subgroups including whole, proper class orders [1, 2, 3, 4, 5, 6, 10, 12] 6 packings
+736 GL(3,2) 168 179 subgroups including whole, proper class orders [1, 2, 3, 4, 4, 4, 6, 7, 8, 12, 12, 21, 24, 24] 8 packings
+736 A6 360 501 subgroups including whole, proper class orders [1, 2, 3, 3, 4, 4, 4, 5, 6, 6, 8, 9, 10, 12, 12, 18, 24, 24, 36, 60, 60] 16 packings
+736 PSL(2,11) 660 620 subgroups including whole, proper class orders [1, 2, 3, 4, 5, 6, 6, 6, 10, 11, 12, 12, 55, 60, 60] 10 packings
+737 largest 6 2 7 1 281814201 281814202 units 1e-8
+738 smallest 770 240 4483 633 51279106 51279107 units 1e-8
+738 endpoint 570 144 2221 511 48906976 48906977 units 1e-8
+739 strict jumps 1 largest relative (Fraction(1553, 1543), 141, 1543, 1553)
+739 primorial gaps checked through 100
+740 upcrossings of one 0 []
+740 102 32 197 95 38407107 38407108 units 1e-8
+740 150 40 293 143 39629662 39629663 units 1e-8
+740 420 96 1201 361 45377206 45377207 units 1e-8
+740 528 160 2473 361 48578966 48578967 units 1e-8
+740 1062 348 7529 95 53056210 53056211 units 1e-8
+740 2508 720 19603 2047 52869459 52869460 units 1e-8

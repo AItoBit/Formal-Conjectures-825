@@ -181,6 +181,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 131](batches/131/README.md) · A simple-group reduction and four partial bounds or reductions for Fiori's conjectures.
+
 [Batch 130](batches/130/README.md) · A proposed written proof of unboundedly many loops, an external counterexample by Du and Zhan, and three partial results.
 
 [Batch 129](batches/129/README.md) · Five partial results including a Gibbs limit calculation and exact symmetry tests.

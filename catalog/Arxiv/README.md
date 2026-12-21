@@ -77,11 +77,11 @@
 | [765](765.md) | `Arxiv.2602.02349.minimum_surface_box_unique` | specialized-negative |
 | [766](766.md) | `Arxiv.2603.04174.growthExponent_isBigO` | external-negative |
 | [767](767.md) | `Arxiv.2603.04909.properHatGuessingNumber_completeGraphMinusEdge` | external-positive |
-| [768](768.md) | `Arxiv.2603.13178.tlir_le_two` | pending |
-| [769](769.md) | `Arxiv.2603.16004.reverse_strategy_wins` | pending |
-| [770](770.md) | `Arxiv.2603.16004.second_player_wins` | pending |
-| [771](771.md) | `Arxiv.2603.17434.card_A_le_three` | pending |
-| [772](772.md) | `Arxiv.2603.22010.bollobas_meir` | pending |
+| [768](768.md) | `Arxiv.2603.13178.tlir_le_two` | partial |
+| [769](769.md) | `Arxiv.2603.16004.reverse_strategy_wins` | written-positive |
+| [770](770.md) | `Arxiv.2603.16004.second_player_wins` | written-positive |
+| [771](771.md) | `Arxiv.2603.17434.card_A_le_three` | partial |
+| [772](772.md) | `Arxiv.2603.22010.bollobas_meir` | partial |
 | [773](773.md) | `Arxiv.2603.22010.bollobas_meir_three` | pending |
 | [774](774.md) | `Arxiv.2604.17847.exists_prime_rankOfApparition_dvd_pisanoPeriod` | pending |
 | [775](775.md) | `Arxiv.2604.22375.isRegular_preimage_of_isVPL` | lean-positive |

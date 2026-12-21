@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**179 proposed answers** comprise 138 affirmative answers and 41 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 588 statements have partial results or first-pass notes. The remaining 58 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**181 proposed answers** comprise 140 affirmative answers and 41 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 591 statements have partial results or first-pass notes. The remaining 53 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 136 · Reverse replies, multipartite graphs, sequences and tours](batches/136/README.md) Two proposed written answers via one separation lemma and three partial results.
 - [Batch 135 · Strong coloring, binomial carries, voting and hats](batches/135/README.md) Three external answers, a quantitative grid argument and partial results on block extension and exponent classes.
 - [Batch 134 · Hanoi and ordered graph problems](batches/134/README.md) External Frame–Stewart answer and four partial reviews.
 - [Batch 133 · Paley cliques, natural functions and real diagonal orbits](batches/133/README.md) Five partial results including a two-line obstruction and simultaneous prime divisors on subprogressions.
@@ -170,8 +171,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 74 | 57 |
-| **Total** | **825** | **767** | **58** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 79 | 52 |
+| **Total** | **825** | **772** | **53** |
 
 ## Reproduce
 

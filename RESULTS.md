@@ -182,9 +182,13 @@ The following rows have an argument or counterexample. These results include rep
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
 | [766](catalog/Arxiv/766.md) | external-negative | [Han Wu’s counterexample replayed in Lean with the source definitions.](batches/135/766.md) |
 | [767](catalog/Arxiv/767.md) | external-positive | [External answer 2n−2 with an independent check for n=3.](batches/135/767.md) |
+| [769](catalog/Arxiv/769.md) | written-positive | [Proposed separation proof for reverse replies above an explicit threshold.](batches/136/769.md) |
+| [770](catalog/Arxiv/770.md) | written-positive | [The same threshold gives a second-player win via a Lean-checked implication.](batches/136/770.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 136](batches/136/README.md) · Two proposed written answers via one separation lemma and three partial results.
 
 [Batch 135](batches/135/README.md) · Three external answers, a quantitative grid argument and partial results on block extension and exponent classes.
 

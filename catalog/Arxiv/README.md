@@ -93,11 +93,11 @@
 | [781](781.md) | `Arxiv.2606.11069.extremalSets_different_card` | partial |
 | [782](782.md) | `Arxiv.2606.11069.extremalSets_largestGap_small` | partial |
 | [783](783.md) | `Arxiv.2606.11069.extremalSets_even_proportion` | partial |
-| [784](784.md) | `Arxiv.2607.05739.tan_arctan_sum_not_integer` | pending |
-| [785](785.md) | `Arxiv.2607.06396.alon_tarsi_short_cycle_cover` | pending |
-| [786](786.md) | `Arxiv.2607.08366.min_modulus` | pending |
-| [787](787.md) | `Arxiv.2607.08630.balister_gyori_schelp_conjecture` | pending |
-| [788](788.md) | `Arxiv.2607.23662.selfPrefixSet_infinite` | pending |
+| [784](784.md) | `Arxiv.2607.05739.tan_arctan_sum_not_integer` | partial |
+| [785](785.md) | `Arxiv.2607.06396.alon_tarsi_short_cycle_cover` | partial |
+| [786](786.md) | `Arxiv.2607.08366.min_modulus` | external-positive |
+| [787](787.md) | `Arxiv.2607.08630.balister_gyori_schelp_conjecture` | external-positive |
+| [788](788.md) | `Arxiv.2607.23662.selfPrefixSet_infinite` | partial |
 | [789](789.md) | `Arxiv.2607.23662.selfPrefixSet_count_asymptotic` | pending |
 | [790](790.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.three_charges` | pending |
 | [791](791.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound` | pending |

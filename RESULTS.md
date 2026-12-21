@@ -185,8 +185,12 @@ The following rows have an argument or counterexample. These results include rep
 | [769](catalog/Arxiv/769.md) | written-positive | [Proposed separation proof for reverse replies above an explicit threshold.](batches/136/769.md) |
 | [770](catalog/Arxiv/770.md) | written-positive | [The same threshold gives a second-player win via a Lean-checked implication.](batches/136/770.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
+| [786](catalog/Arxiv/786.md) | external-positive | [Renneson's general lower bound and finite replication through six labels.](batches/139/786.md) |
+| [787](catalog/Arxiv/787.md) | external-positive | [External proof rebuilt at wiseguy325's PR revision.](batches/139/787.md) |
 
 ## Further work
+
+[Batch 139](batches/139/README.md) · External affirmative results for the minimum modulus and prescribed differences, plus new checks on integer values, cycle covers and decimal spacing.
 
 [Batch 138](batches/138/README.md) · Five partial results including a limitation on deleting points from optimal additive bases.
 

@@ -59,4 +59,4 @@ jobs:
           
           end Batch117
           ENDCODE
-          lake env bash -c 'LEAN_PATH=.:$LEAN_PATH lean -DwarningAsError=true Check.lean'
+          lake env bash -c 'LEAN_PATH=$LEAN_PATH:. lean -DwarningAsError=true Check.lean'

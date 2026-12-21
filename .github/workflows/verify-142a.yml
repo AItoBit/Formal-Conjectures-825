@@ -73,7 +73,7 @@ jobs:
           theorem coeff_norm (f : ℂ → ℂ) (n : ℕ) :
               ‖iteratedDeriv n f 0 / (n.factorial : ℂ)‖ =
                 ‖iteratedDeriv n f 0‖ / n.factorial := by
-            simp [norm_div]
+            simp
           
           #print axioms coeff_norm
           end Research825

@@ -88,11 +88,11 @@
 | [776](776.md) | `Arxiv.2605.02731.dean_conjecture` | partial |
 | [777](777.md) | `Arxiv.2605.02731.dean_conjecture.variants.five` | partial |
 | [778](778.md) | `Arxiv.2605.14229.lm_diameter_attains_gap_bound` | partial |
-| [779](779.md) | `Arxiv.2606.03696.bondy_conjecture` | pending |
-| [780](780.md) | `Arxiv.2606.06831.d_chromatic_index_le` | pending |
-| [781](781.md) | `Arxiv.2606.11069.extremalSets_different_card` | pending |
-| [782](782.md) | `Arxiv.2606.11069.extremalSets_largestGap_small` | pending |
-| [783](783.md) | `Arxiv.2606.11069.extremalSets_even_proportion` | pending |
+| [779](779.md) | `Arxiv.2606.03696.bondy_conjecture` | partial |
+| [780](780.md) | `Arxiv.2606.06831.d_chromatic_index_le` | partial |
+| [781](781.md) | `Arxiv.2606.11069.extremalSets_different_card` | partial |
+| [782](782.md) | `Arxiv.2606.11069.extremalSets_largestGap_small` | partial |
+| [783](783.md) | `Arxiv.2606.11069.extremalSets_even_proportion` | partial |
 | [784](784.md) | `Arxiv.2607.05739.tan_arctan_sum_not_integer` | pending |
 | [785](785.md) | `Arxiv.2607.06396.alon_tarsi_short_cycle_cover` | pending |
 | [786](786.md) | `Arxiv.2607.08366.min_modulus` | pending |

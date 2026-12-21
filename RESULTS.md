@@ -188,6 +188,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 138](batches/138/README.md) · Five partial results including a limitation on deleting points from optimal additive bases.
+
 [Batch 137](batches/137/README.md) · Five partial results including a three-level rotation search and exact rulers for all sizes through 1541.
 
 [Batch 136](batches/136/README.md) · Two proposed written answers via one separation lemma and three partial results.

@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**184 proposed answers** comprise 143 affirmative answers and 41 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 613 statements have partial results or first-pass notes. The remaining 28 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**186 proposed answers** comprise 145 affirmative answers and 41 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 616 statements have partial results or first-pass notes. The remaining 23 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 142 · Periodic coloring, products of primes and two external solutions](batches/142/README.md) The Kalai–Meagher and Krzyż bounds have external proofs. Three further entries remain partial.
 - [Batch 141 · Divisor sums, parallelograms, games and periodic labels](batches/141/README.md) Kintali's external result for 797 and a period-sixteen coloring certificate for a specific decic, with three more partial results.
 - [Batch 140 · Prefix counts, signed charges and congruences](batches/140/README.md) A counting implication in Lean, collinear bounds, local solubility for triangular pairs and a parity restriction.
 - [Batch 139 · Two external answers and three partial results](batches/139/README.md) External affirmative results for the minimum modulus and prescribed differences, plus new checks on integer values, cycle covers and decimal spacing.
@@ -176,8 +177,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 104 | 27 |
-| **Total** | **825** | **797** | **28** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 109 | 22 |
+| **Total** | **825** | **802** | **23** |
 
 ## Reproduce
 

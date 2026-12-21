@@ -1,0 +1,20 @@
+799 best separation for period 7 modulo 29 8 /29
+799 parameter family checks k=0..100
+799 strict third separation k=1..100
+799 k=0 no third separation for periods or antiperiods 1..24
+800 moduli with omissions through 3000 48 last three [(191, [19]), (397, [308]), (401, [385])] minimum one 3
+800 q=9419 classes requiring 641 as least first factor [639]
+800 explicit obstruction with witness 1799 1 61 59
+800 explicit obstruction with witness 1861 -1 61 61
+801 sides 4 triangulations 2 max 1
+801 sides 5 triangulations 5 max 2
+801 sides 6 triangulations 14 max 5
+801 sides 7 triangulations 42 max 14
+801 sides 8 triangulations 132 max 42
+802 p 2 prime-to-p affine generating pairs 0
+802 p 3 prime-to-p affine generating pairs 3
+802 p 5 prime-to-p affine generating pairs 30
+802 p 7 prime-to-p affine generating pairs 105
+802 p 11 prime-to-p affine generating pairs 495
+803 exact two-atom pullback tests 10192
+800 all reduced classes 402..15000 count 68345238 max least first prime 641 at q=9419

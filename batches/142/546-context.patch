@@ -1,0 +1,31 @@
+--- a/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
++++ b/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+@@ -29,8 +29,8 @@
+ 
+ Emil Post (1946) proved that the unrestricted problem is undecidable. Fixing the number $n$ of
+ word pairs, Ehrenfeucht, Karhumäki, and Rozenberg (1982) proved decidability for $n \le 2$, while
+-Turlough Neary (2015) proved undecidability for every $n \ge 5$. Decidability for $n = 3$ and for
+-$n = 4$ remains open.
++Turlough Neary (2015) proved undecidability for every $n \ge 5$.
++Halava and Salo (2026) proved undecidability for $n = 4$. The case $n = 3$ remains open.
+ 
+ *References:*
+ - [Wikipedia](https://en.wikipedia.org/wiki/Post_correspondence_problem)
+@@ -161,9 +161,14 @@
+ theorem pcp_three_decidable : ComputablePred (HasFixedSizePCPSolution 3) := by
+   sorry
+ 
+-/-- Is the Post correspondence problem for $4$ pairs of words decidable? -/
+-@[category research open, question, AMS 3 68]
+-theorem pcp_four_decidable : ComputablePred (HasFixedSizePCPSolution 4) := by
++/-- Is the Post correspondence problem for $4$ pairs of words decidable?
++
++No. Halava and Salo prove undecidability even for four distinct pairs of nonempty binary
++words in [The Post Correspondence Problem with Four Pairs](https://arxiv.org/abs/2612.09469v2),
++Theorem 1.
++-/
++@[category research solved, question, AMS 3 68]
++theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
+   sorry
+ 
+ end PostCorrespondenceProblem

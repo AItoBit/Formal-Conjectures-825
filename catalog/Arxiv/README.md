@@ -108,11 +108,11 @@
 | [796](796.md) | `Arxiv.2610.08168.chord_conjecture` | partial |
 | [797](797.md) | `Arxiv.2610.08796.exists_isPolyTime_bayesNash` | external-positive |
 | [798](798.md) | `Arxiv.2610.09474.chromaticNumber_le_three_of_not_isIntegral` | partial |
-| [799](799.md) | `Arxiv.2610.09474.chromaticNumber_le_four` | pending |
-| [800](800.md) | `Arxiv.2610.19597.erdos_odlyzko_sarkozy` | pending |
-| [801](801.md) | `Arxiv.2610.39116.kalai_triangulations` | pending |
-| [802](802.md) | `Arxiv.2610.41843.galois_prime_to_p_large` | pending |
-| [803](803.md) | `Arxiv.2611.00397.krzyz_conjecture` | pending |
+| [799](799.md) | `Arxiv.2610.09474.chromaticNumber_le_four` | partial |
+| [800](800.md) | `Arxiv.2610.19597.erdos_odlyzko_sarkozy` | partial |
+| [801](801.md) | `Arxiv.2610.39116.kalai_triangulations` | external-positive |
+| [802](802.md) | `Arxiv.2610.41843.galois_prime_to_p_large` | partial |
+| [803](803.md) | `Arxiv.2611.00397.krzyz_conjecture` | external-positive |
 | [804](804.md) | `Arxiv.2611.07082.k4_free_balanced_bipartition` | pending |
 | [805](805.md) | `Arxiv.2611.13660.bollobas_thomason` | pending |
 | [806](806.md) | `Arxiv.2611.22656.real_and_integer_optima_agree` | pending |

@@ -188,8 +188,12 @@ The following rows have an argument or counterexample. These results include rep
 | [786](catalog/Arxiv/786.md) | external-positive | [Renneson's general lower bound and finite replication through six labels.](batches/139/786.md) |
 | [787](catalog/Arxiv/787.md) | external-positive | [External proof rebuilt at wiseguy325's PR revision.](batches/139/787.md) |
 | [797](catalog/Arxiv/797.md) | external-positive | [Kintali's deterministic theorem with a marginal and encoding audit.](batches/141/797.md) |
+| [801](catalog/Arxiv/801.md) | external-positive | [Kalai–Meagher bound via external triangulation proof and a separately checked Lean implication.](batches/142/801.md) |
+| [803](catalog/Arxiv/803.md) | external-positive | [Ian Chan's proof rebuilt with the exact coefficient statement in Lean.](batches/142/803.md) |
 
 ## Further work
+
+[Batch 142](batches/142/README.md) · The Kalai–Meagher and Krzyż bounds have external proofs. Three further entries remain partial.
 
 [Batch 141](batches/141/README.md) · Kintali's external result for 797 and a period-sixteen coloring certificate for a specific decic, with three more partial results.
 

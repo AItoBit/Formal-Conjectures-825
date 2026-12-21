@@ -167,6 +167,7 @@ The following rows have an argument or counterexample. These results include rep
 | [692](catalog/WrittenOnTheWallII/692.md) | written-positive | [Written proof of the indicated graph inequality. See also the independent audit.](Research/work-wall/Proofs.md) |
 | [693](catalog/WrittenOnTheWallII/693.md) | written-positive | [Adaptation of Ryan Bethencourt’s peripheral packing argument.](Research/work-wall/WOW434d.md) |
 | [694](catalog/WrittenOnTheWallII/694.md) | written-positive | [The complementary degeneracy bound follows by a clique argument and a spanning-tree radius estimate.](Research/work-wall/WOW434e.md) |
+| [700](catalog/Arxiv/700.md) | external-negative | [azakhtyamov’s counterexample plus a separate interval certificate and written extension to all n ≥ 46.](batches/124/700.md) |
 | [707](catalog/Arxiv/707.md) | finite-negative | [Two independent exhaustive implementations refute the claim using nine-mark rulers.](Research/work-golomb/README.md) |
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
@@ -174,6 +175,8 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 124](batches/124/README.md) · External negative answer at 700 with a separate interval argument for all sizes from 46. Four partial results.
 
 [Batch 123](batches/123/README.md) · A sieve on dyadic progressions, an eight-product tensor, a radius cutoff and a symbolic seed check.
 

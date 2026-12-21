@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**168 proposed answers** comprise 133 affirmative answers and 35 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 539 statements have partial results or first-pass notes. The remaining 118 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**169 proposed answers** comprise 133 affirmative answers and 36 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 543 statements have partial results or first-pass notes. The remaining 113 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 124 · Sign sequences, helix counterexamples, Costas and ergodic averages](batches/124/README.md) External negative answer at 700 with a separate interval argument for all sizes from 46. Four partial results.
 - [Batch 123 · Woodall, tensors, honeycombs and curling](batches/123/README.md) A sieve on dyadic progressions, an eight-product tensor, a radius cutoff and a symbolic seed check.
 - [Batch 122 · Powers, Wilf and shifted products](batches/122/README.md) Power transport, a failed overlap criterion and a joint Wilson–Wolstenholme lift.
 - [Batch 121 · Whitehead groups, Wieferich and Mirimanoff primes](batches/121/README.md) Five partial results including a support criterion and joint limit laws for counts at adjacent bases.
@@ -158,8 +159,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 14 | 117 |
-| **Total** | **825** | **707** | **118** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 19 | 112 |
+| **Total** | **825** | **712** | **113** |
 
 ## Reproduce
 

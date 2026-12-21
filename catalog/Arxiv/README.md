@@ -8,11 +8,11 @@
 | [696](696.md) | `Arxiv.0805.3777.isMaxRank_cube` | partial |
 | [697](697.md) | `Arxiv.0911.2384.honeycomb_array_conjecture` | partial |
 | [698](698.md) | `Arxiv.0912.2382.curling_number_conjecture` | partial |
-| [699](699.md) | `Arxiv.1003.1454.base_sequence_conjecture` | pending |
-| [700](700.md) | `AtiyahSutcliffe.conjecture_one` | pending |
-| [701](701.md) | `Arxiv.1102.5727.costas_array_32` | pending |
-| [702](702.md) | `Arxiv.1103.3808.problem_11.parts.i` | pending |
-| [703](703.md) | `Arxiv.1103.3808.problem_11.variants.linear` | pending |
+| [699](699.md) | `Arxiv.1003.1454.base_sequence_conjecture` | partial |
+| [700](700.md) | `AtiyahSutcliffe.conjecture_one` | external-negative |
+| [701](701.md) | `Arxiv.1102.5727.costas_array_32` | partial |
+| [702](702.md) | `Arxiv.1103.3808.problem_11.parts.i` | partial |
+| [703](703.md) | `Arxiv.1103.3808.problem_11.variants.linear` | partial |
 | [704](704.md) | `CunninghamChain.infinitely_many_firstKind_chains` | pending |
 | [705](705.md) | `CunninghamChain.infinitely_many_secondKind_chains` | pending |
 | [706](706.md) | `Arxiv.1207.5099.conjecture` | pending |

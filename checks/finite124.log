@@ -1,0 +1,29 @@
+699 normalized ordered 1 2
+699 normalized ordered 2 8
+699 normalized ordered 3 16
+699 normalized ordered 4 112
+699 normalized ordered 5 200
+699 normalized ordered 6 296
+699 normalized ordered 7 2224
+699 normalized ordered 8 2240
+699 Golay powers through 512
+700 row 0 floor of 10^30 times upper bounds 23 710944027861
+700 row 1 floor of 10^30 times upper bounds 259 4255651573544
+700 verified 22 pivots and both contraction bounds
+700 odd block: 22 pivots and nonzero final residual
+701 bases 240 grids 59043840 compatible 2184 hits 0
+701 1 1
+701 2 2
+701 3 4
+701 4 12
+701 5 40
+701 6 116
+701 7 200
+701 8 444
+702 period 1 distinct records 2 max phases 0
+702 period 2 distinct records 10 max phases 0
+702 period 3 distinct records 110 max phases 0
+702 period 4 distinct records 838 max phases 0
+702 period 5 distinct records 10492 max phases 3
+702 period 6 distinct records 77518 max phases 3
+703 two-slope schedule 1024 4096 3/5 (1, 1, 3, 2, 2)

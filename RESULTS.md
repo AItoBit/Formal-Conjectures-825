@@ -176,11 +176,14 @@ The following rows have an argument or counterexample. These results include rep
 | [735](catalog/Arxiv/735.md) | external-negative | [Du and Zhan’s 62-vertex counterexample reproduced by exact path enumeration.](batches/130/735.md) |
 | [741](catalog/Arxiv/741.md) | lean-negative | [Moser’s construction for coefficients 1 and 2 refutes the weighted statement in Lean.](batches/132/741.md) |
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
+| [756](catalog/Arxiv/756.md) | external-positive | [External general proof by agolkjaoi with AI assistance. Endpoint inspected and small distances replayed.](batches/134/756.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 134](batches/134/README.md) · External Frame–Stewart answer and four partial reviews.
 
 [Batch 133](batches/133/README.md) · Five partial results including a two-line obstruction and simultaneous prime divisors on subprogressions.
 

@@ -65,12 +65,12 @@
 | [753](753.md) | `Arxiv.2501.03234.conjecture_4_3` | partial |
 | [754](754.md) | `Arxiv.2501.03234.conjecture_4_4` | external-positive |
 | [755](755.md) | `Margulis.conjecture_1_1` | partial |
-| [756](756.md) | `Arxiv.2505.12941.frame_stewart` | pending |
+| [756](756.md) | `Arxiv.2505.12941.frame_stewart` | external-positive |
 | [757](757.md) | `Arxiv.2507.17780.tx_graffiti_conjecture_3` | finite-negative |
-| [758](758.md) | `Arxiv.2511.02892.homogeneous_colouring_four` | pending |
-| [759](759.md) | `Arxiv.2511.02892.homogeneous_colouring_bridgeless` | pending |
-| [760](760.md) | `Arxiv.2511.02892.ramsey_non_nested` | pending |
-| [761](761.md) | `Arxiv.2511.02892.ramsey_non_nested.variants.three_mul_sub_one` | pending |
+| [758](758.md) | `Arxiv.2511.02892.homogeneous_colouring_four` | partial |
+| [759](759.md) | `Arxiv.2511.02892.homogeneous_colouring_bridgeless` | partial |
+| [760](760.md) | `Arxiv.2511.02892.ramsey_non_nested` | partial |
+| [761](761.md) | `Arxiv.2511.02892.ramsey_non_nested.variants.three_mul_sub_one` | partial |
 | [762](762.md) | `Arxiv.2511.02892.strong_colouring_cycles_four` | pending |
 | [763](763.md) | `Arxiv.2511.02892.strong_colouring_cycles_four.variants.two_mul` | pending |
 | [764](764.md) | `Arxiv.2601.09510.central_binom_four_or_nine` | pending |

@@ -19,11 +19,11 @@
 | [707](707.md) | `Arxiv.1405.4535.disjoint_golomb_rulers` | finite-negative |
 | [708](708.md) | `Arxiv.1601.03081.crystals_components_unique` | partial |
 | [709](709.md) | `Arxiv.1602.03722.binary_golay_other_lengths` | partial |
-| [710](710.md) | `Arxiv.1609.08688.maximalLength_le_strong` | pending |
-| [711](711.md) | `Arxiv.1701.04475.crossing_superlinear` | pending |
-| [712](712.md) | `Arxiv.1701.08900.second_moment` | pending |
-| [713](713.md) | `Arxiv.1701.08900.second_moment_one_extra_worker` | pending |
-| [714](714.md) | `NonrationalFourPolytopes.firsching_four` | pending |
+| [710](710.md) | `Arxiv.1609.08688.maximalLength_le_strong` | partial |
+| [711](711.md) | `Arxiv.1701.04475.crossing_superlinear` | partial |
+| [712](712.md) | `Arxiv.1701.08900.second_moment` | external-negative |
+| [713](713.md) | `Arxiv.1701.08900.second_moment_one_extra_worker` | external-negative |
+| [714](714.md) | `NonrationalFourPolytopes.firsching_four` | partial |
 | [715](715.md) | `NonrationalFourPolytopes.firsching_four.variants.lower` | pending |
 | [716](716.md) | `NonrationalFourPolytopes.firsching_four.variants.upper` | pending |
 | [717](717.md) | `Arxiv.1903.07334.circulant_butson_conjecture` | pending |

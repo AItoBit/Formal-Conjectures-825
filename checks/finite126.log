@@ -1,0 +1,22 @@
+0 lists by length [1] nonempty by overlapping axes [0, 0, 0, 0]
+1 lists by length [1, 1] nonempty by overlapping axes [1, 0, 0, 0]
+2 lists by length [1, 8, 10] nonempty by overlapping axes [18, 0, 0, 0]
+3 lists by length [1, 27, 189, 367, 120] nonempty by overlapping axes [685, 18, 0, 0]
+4 lists by length [1, 64, 1296, 10144, 30466, 30072, 7248, 336, 12] nonempty by overlapping axes [71484, 7962, 192, 0]
+n=2 s= 0 counts by residual rank [0, 0, 0, 0, 1]
+n=2 s= 1 counts by residual rank [0, 6, 0, 138, 112]
+n=2 s= 2 counts by residual rank [0, 540, 6924, 37080, 20992]
+seeded tests 1500
+712 2 9/8 11/8 88/81
+712 3 25/24 9/8 648/625
+712 4 49/48 17/16 2448/2401
+712 5 81/80 83/80 6640/6561
+712 6 121/120 41/40 14760/14641
+712 7 169/168 57/56 28728/28561
+713 1 1 1 1
+713 2 25/24 9/8 648/625
+713 3 4277/3888 40657/31104 19759302/18292729
+f-vector [15, 53, 61, 23]
+f-vector [15, 57, 71, 29]
+lost facets ['BCDEKL', 'BCEYZ', 'BEFYZ', 'CEFUZ', 'CEFUI']
+simple vertices ['']

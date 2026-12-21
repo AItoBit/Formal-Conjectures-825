@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**169 proposed answers** comprise 133 affirmative answers and 36 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 548 statements have partial results or first-pass notes. The remaining 108 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**171 proposed answers** comprise 133 affirmative answers and 38 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 551 statements have partial results or first-pass notes. The remaining 103 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 126 · Pittel’s conjecture and rank bounds](batches/126/README.md) Two external refutations by Tohid Atashbar from one example, plus three partial results.
 - [Batch 125 · Prime chains, descent and binary sequences](batches/125/README.md) Five partial results, including a density estimate for subprime descent and exclusions for three periodic Golay seeds.
 - [Batch 124 · Sign sequences, helix counterexamples, Costas and ergodic averages](batches/124/README.md) External negative answer at 700 with a separate interval argument for all sizes from 46. Four partial results.
 - [Batch 123 · Woodall, tensors, honeycombs and curling](batches/123/README.md) A sieve on dyadic progressions, an eight-product tensor, a radius cutoff and a symbolic seed check.
@@ -160,8 +161,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 24 | 107 |
-| **Total** | **825** | **717** | **108** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 29 | 102 |
+| **Total** | **825** | **722** | **103** |
 
 ## Reproduce
 

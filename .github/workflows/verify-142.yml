@@ -1,0 +1,38 @@
+name: Check Kalai external proof
+on:
+  push:
+    branches: ['checks/142-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: truth-mines/kalai-meagher-conjecture
+          ref: 59e221e8e987003a574d21d8950acedd262cac89
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get Solution.lean
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake build Solution
+          cat >Check.lean <<'ENDCODE'
+          import Solution
+          
+          /-! Check the proof module in the original environment, without importing Challenge. -/
+          #check KalaiMeagher.intersecting_card_le
+          #print axioms KalaiMeagher.intersecting_card_le
+          #print axioms KalaiMeagher.intersecting_card_eq_iff
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

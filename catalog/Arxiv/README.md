@@ -4,10 +4,10 @@
 
 | ID | Declaration | Local status |
 |---:|---|---|
-| [695](695.md) | `Arxiv.0805.3777.isGenericRank_of_le_critical` | pending |
-| [696](696.md) | `Arxiv.0805.3777.isMaxRank_cube` | pending |
-| [697](697.md) | `Arxiv.0911.2384.honeycomb_array_conjecture` | pending |
-| [698](698.md) | `Arxiv.0912.2382.curling_number_conjecture` | pending |
+| [695](695.md) | `Arxiv.0805.3777.isGenericRank_of_le_critical` | partial |
+| [696](696.md) | `Arxiv.0805.3777.isMaxRank_cube` | partial |
+| [697](697.md) | `Arxiv.0911.2384.honeycomb_array_conjecture` | partial |
+| [698](698.md) | `Arxiv.0912.2382.curling_number_conjecture` | partial |
 | [699](699.md) | `Arxiv.1003.1454.base_sequence_conjecture` | pending |
 | [700](700.md) | `AtiyahSutcliffe.conjecture_one` | pending |
 | [701](701.md) | `Arxiv.1102.5727.costas_array_32` | pending |

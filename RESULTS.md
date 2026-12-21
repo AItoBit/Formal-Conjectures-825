@@ -175,6 +175,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 123](batches/123/README.md) · A sieve on dyadic progressions, an eight-product tensor, a radius cutoff and a symbolic seed check.
+
 [Batch 122](batches/122/README.md) · Power transport, a failed overlap criterion and a joint Wilson–Wolstenholme lift.
 
 [Batch 121](batches/121/README.md) · Five partial results including a support criterion and joint limit laws for counts at adjacent bases.

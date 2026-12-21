@@ -1,0 +1,29 @@
+666 200 full distributions
+period 60060 survive 23040
+z 13 square mean 10/21
+z 40 square mean 18480/49933
+695 (5, 7, 21) 24 735 735
+695 (5, 7, 22) 25 770 770
+695 (5, 7, 23) 25 805 805
+695 (3, 3, 3) 4 26 27
+695 (3, 3, 3) 5 27 27
+696 eight products: 64 scalar coefficients, 64 associative triples
+696 independent pairs 2 24
+696 independent pairs 3 432
+696 independent pairs 5 12000
+697 42 69 minimum strict gap 502330709645843
+697 70 699 minimum strict gap 443682271494
+697 small orbit counts [1, 1, 0, 2, 2, 0]
+698 1 all 1 1 0
+698 2 all 2 3 2
+698 3 all 5 9 2
+698 4 all 15 34 4
+698 5 all 52 127 4
+698 6 all 203 533 8
+698 7 all 877 2372 8
+698 8 all 4140 11475 58
+698 9 all 21147 59432 59
+698 10 all 115975 329465 60
+698 11 with factor 4038 4113 112
+698 12 with factor 22810 23318 112
+698 13 with factor 135899 139234 112

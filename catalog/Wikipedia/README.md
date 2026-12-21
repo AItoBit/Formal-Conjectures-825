@@ -368,4 +368,4 @@
 | [663](663.md) | `WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture` | partial |
 | [664](664.md) | `WilsonPrime.infinitely_many_wilson_primes` | partial |
 | [665](665.md) | `WolstenholmePrime.wolstenholme_prime_infinite` | partial |
-| [666](666.md) | `WoodallPrimes.infinitely_many_woodall_primes` | pending |
+| [666](666.md) | `WoodallPrimes.infinitely_many_woodall_primes` | partial |

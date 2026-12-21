@@ -1,0 +1,47 @@
+name: Check Chan bound and transport
+on:
+  push:
+    branches: ['checks/142b-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: ianchan16384-ship-it/PalomarLeanKrzyz
+          ref: cd345941d63d4312d616b00408f2f27e4dca1641
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake build Solution
+          cat >Check.lean <<'ENDCODE'
+          import Solution
+          
+          /-! Transport Ian Chan's bound to the exact signature of local ID 803. -/
+          namespace Research825
+          
+          theorem krzyz_conjecture {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
+              (hbound : ∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1)
+              (hne : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ 0) {n : ℕ} (hn : 1 ≤ n) :
+              ‖iteratedDeriv n f 0‖ / n.factorial ≤ 2 / Real.exp 1 := by
+            simpa [norm_div] using
+              Krzyz.coefficient_bound f hf (fun z hz => ⟨hne z hz, hbound z hz⟩) n hn
+          
+          #print axioms Krzyz.coefficient_bound
+          #print axioms krzyz_conjecture
+          end Research825
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

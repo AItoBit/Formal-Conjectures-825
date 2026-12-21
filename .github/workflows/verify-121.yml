@@ -1,0 +1,71 @@
+name: Check Implications
+on:
+  push:
+    branches: ['checks/121-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.WieferichPrime FormalConjectures.Wikipedia.WieferichMirimanoffPrime
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.WieferichPrime
+          import FormalConjectures.Wikipedia.WieferichMirimanoffPrime
+          
+          /-! Restrictions on common primes and the distinction between finiteness and exhaustion. -/
+          
+          namespace Batch121
+          
+          open WieferichMirimanoffPrime
+          
+          theorem smooth_base {p : ℕ} (h : IsWieferichPrime p) (g : IsMirimanoffPrime p)
+              (i j : ℕ) : IsWieferichPrimeBase (2^i * 3^j) p := by
+            apply IsWieferichPrimeBase.of_pow_modEq h.prime
+            rw [mul_pow, pow_right_comm (2 : ℕ) i (p-1), pow_right_comm (3 : ℕ) j (p-1)]
+            have a := (h.pow_modEq (by decide)).pow i
+            have b := (g.pow_modEq (by decide)).pow j
+            simpa only [one_pow, one_mul] using a.mul b
+          
+          theorem common_outside {p : ℕ} (h : IsWieferichPrime p) (g : IsMirimanoffPrime p) :
+              ¬ (p = 11 ∨ p = 1006003) ∧ ¬ (p = 1093 ∨ p = 3511) := by
+            constructor
+            · rintro (rfl | rfl)
+              · exact isMirimanoffPrime_and_not_isWieferichPrime_11.2 h
+              · exact isMirimanoffPrime_and_not_isWieferichPrime_1006003.2 h
+            · rintro (rfl | rfl)
+              · exact (by decide +kernel : ¬ IsMirimanoffPrime 1093) g
+              · exact (by decide +kernel : ¬ IsMirimanoffPrime 3511) g
+          
+          theorem infinite_refutes_list (h : {p : ℕ | IsWieferichPrime p}.Infinite) :
+              ¬ (∀ p, IsWieferichPrime p ↔ p = 1093 ∨ p = 3511) := by
+            intro hl
+            apply h
+            apply ((Set.finite_singleton (1093 : ℕ)).union (Set.finite_singleton 3511)).subset
+            intro p hp
+            exact (hl p).mp hp
+          
+          #print axioms smooth_base
+          #print axioms common_outside
+          #print axioms infinite_refutes_list
+          end Batch121
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

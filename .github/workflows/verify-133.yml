@@ -86,7 +86,7 @@ jobs:
                     have hpos : 0 < (c : ℕ) := c.pos
                     omega
                   exact le_trans (show (n : ℕ) ≤ (g n : ℕ) from k n)
-                    ((Nat.lt_two_pow_self _).le.trans (Nat.pow_le_pow_left h2 _))
+                    ((show (g n : ℕ) < 2 ^ (g n : ℕ) from Nat.lt_two_pow_self).le.trans (Nat.pow_le_pow_left h2 _))
               · right
                 intro n
                 change (n : ℕ) ≤ ((f n ^ (g n : ℕ) : ℕ+) : ℕ)

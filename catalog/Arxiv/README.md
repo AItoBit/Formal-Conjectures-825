@@ -40,11 +40,11 @@
 | [728](728.md) | `Arxiv.2303.02349.no_perfect_code_twice_prime` | partial |
 | [729](729.md) | `Arxiv.2306.13319.kochen_specker_minimum` | partial |
 | [730](730.md) | `Arxiv.2312.00464.dittert_conjecture` | partial |
-| [731](731.md) | `Arxiv.2312.06629.loops_unbounded` | pending |
-| [732](732.md) | `Arxiv.2312.06629.every_period_occurs` | pending |
-| [733](733.md) | `Arxiv.2402.04572.thomassen_chord_conjecture` | pending |
-| [734](734.md) | `Arxiv.2402.04572.harvey_conjecture` | pending |
-| [735](735.md) | `Arxiv.2402.04572.zhan_conjecture` | pending |
+| [731](731.md) | `Arxiv.2312.06629.loops_unbounded` | written-positive |
+| [732](732.md) | `Arxiv.2312.06629.every_period_occurs` | partial |
+| [733](733.md) | `Arxiv.2402.04572.thomassen_chord_conjecture` | partial |
+| [734](734.md) | `Arxiv.2402.04572.harvey_conjecture` | partial |
+| [735](735.md) | `Arxiv.2402.04572.zhan_conjecture` | external-negative |
 | [736](736.md) | `Arxiv.2403.17783.quasiprimitive_intersecting_bound` | pending |
 | [737](737.md) | `Arxiv.2404.02329.least_prime_upper` | pending |
 | [738](738.md) | `Arxiv.2404.02329.least_prime_lower` | pending |

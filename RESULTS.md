@@ -172,12 +172,16 @@ The following rows have an argument or counterexample. These results include rep
 | [712](catalog/Arxiv/712.md) | external-negative | [Atashbar refutes the universal assertion with constant imbalance one.](batches/126/712.md) |
 | [713](catalog/Arxiv/713.md) | external-negative | [Atashbar’s one-extra-worker refutation and separate exact moment tests.](batches/126/713.md) |
 | [719](catalog/Arxiv/719.md) | external-positive | [Jack Ryan’s external proof and comparison of the exact statement, without local rebuild.](batches/127/719.md) |
+| [731](catalog/Arxiv/731.md) | written-positive | [Proposed unboundedness proof by counting equal products of shifted primes.](batches/130/731.md) |
+| [735](catalog/Arxiv/735.md) | external-negative | [Du and Zhan’s 62-vertex counterexample reproduced by exact path enumeration.](batches/130/735.md) |
 | [754](catalog/Arxiv/754.md) | external-positive | [Mira Leung’s external development gives eventual growth. We traced the final inequality without rebuilding the external proof.](Research/Theta/README.md) |
 | [757](catalog/Arxiv/757.md) | finite-negative | [Two finite algorithms verify the known 48-vertex counterexample.](Research/work-finite/README.md) |
 | [765](catalog/Arxiv/765.md) | specialized-negative | [Lean checks two distinct minimizing boxes at a single volume in dimension three. The translation to the general statement is written.](Research/work-finite/README.md) |
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 
 ## Further work
+
+[Batch 130](batches/130/README.md) · A proposed written proof of unboundedly many loops, an external counterexample by Du and Zhan, and three partial results.
 
 [Batch 129](batches/129/README.md) · Five partial results including a Gibbs limit calculation and exact symmetry tests.
 

@@ -1,0 +1,71 @@
+name: Check PCP citation
+on:
+  push:
+    branches: ['checks/142c-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          cat > /tmp/pcp.patch <<'ENDPATCH'
+          --- a/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+          +++ b/FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+          @@ -29,8 +29,8 @@
+           
+           Emil Post (1946) proved that the unrestricted problem is undecidable. Fixing the number $n$ of
+           word pairs, Ehrenfeucht, Karhumäki, and Rozenberg (1982) proved decidability for $n \le 2$, while
+          -Turlough Neary (2015) proved undecidability for every $n \ge 5$. Decidability for $n = 3$ and for
+          -$n = 4$ remains open.
+          +Turlough Neary (2015) proved undecidability for every $n \ge 5$.
+          +Halava and Salo (2026) proved undecidability for $n = 4$. The case $n = 3$ remains open.
+           
+           *References:*
+           - [Wikipedia](https://en.wikipedia.org/wiki/Post_correspondence_problem)
+          @@ -161,9 +161,14 @@
+           theorem pcp_three_decidable : ComputablePred (HasFixedSizePCPSolution 3) := by
+             sorry
+           
+          -/-- Is the Post correspondence problem for $4$ pairs of words decidable? -/
+          -@[category research open, question, AMS 3 68]
+          -theorem pcp_four_decidable : ComputablePred (HasFixedSizePCPSolution 4) := by
+          +/-- Is the Post correspondence problem for $4$ pairs of words decidable?
+          +
+          +No. Halava and Salo prove undecidability even for four distinct pairs of nonempty binary
+          +words in [The Post Correspondence Problem with Four Pairs](https://arxiv.org/abs/2612.09469v2),
+          +Theorem 1.
+          +-/
+          +@[category research solved, question, AMS 3 68]
+          +theorem pcp_four_decidable : ¬ ComputablePred (HasFixedSizePCPSolution 4) := by
+             sorry
+           
+           end PostCorrespondenceProblem
+          ENDPATCH
+          git apply /tmp/pcp.patch
+          lake --wfail build FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.PostCorrespondenceProblem
+          
+          /-! Inspect the proposed negative statement and show its placeholder dependency. -/
+          #check PostCorrespondenceProblem.pcp_four_decidable
+          #print axioms PostCorrespondenceProblem.pcp_four_decidable
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

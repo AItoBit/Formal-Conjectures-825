@@ -28,7 +28,8 @@ jobs:
 
           cd lean
           export LEAN_NUM_THREADS=3
-          lake build Fonollosa.lean
+          sed -i '/^globs = /d' lakefile.toml
+          lake build +Fonollosa
           cat >Check.lean <<'ENDCODE'
           import Fonollosa
           

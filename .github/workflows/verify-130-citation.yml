@@ -1,0 +1,75 @@
+name: Check 735 status citation
+on:
+  push:
+    branches: ['checks/130-citation-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          cat >citation.patch <<'PATCH'
+          --- a/FormalConjectures/Arxiv/2402.04572/ThomassenChord.lean
+          +++ b/FormalConjectures/Arxiv/2402.04572/ThomassenChord.lean
+          @@ -23,11 +23,12 @@
+           Thomassen conjectured in 1976 that every longest cycle in a 3-connected graph has a chord. Harvey
+           asked the same for 2-connected graphs of minimum degree at least 3, which implies Thomassen's
+          -conjecture. Zhan proposes a stronger statement about longest paths: in a `k`-connected graph with
+          -`k ≥ 2`, a longest path between two vertices has `k - 1` internal vertices all of whose neighbors
+          +conjecture. Zhan proposed a stronger statement about longest paths: in a `k`-connected graph with
+          +`k ≥ 2`, a longest path between two vertices has at least `k - 1` internal vertices all of whose neighbors
+           lie on the path. For `k = 2` and adjacent endpoints on a longest cycle, this gives Harvey's
+           conjecture.
+           
+           Thomassen proved his conjecture for cubic graphs, and Zhan's conjecture was checked by computer
+          -for all graphs of order at most `10`.
+          +for all graphs of order at most `10`. Du and Zhan subsequently refuted the bound vertex
+          +conjecture for `k = 2`.
+           
+           *Reference:* [A conjecture implying Thomassen's chord conjecture in graph theory](https://arxiv.org/abs/2402.04572)
+          @@ -63,11 +64,16 @@
+           /-- **Zhan's conjecture**: let `G` be `k`-connected with `k ≥ 2` and let `x ≠ y` be vertices. Every
+           longest `(x, y)`-path `P` contains at least `k - 1` internal vertices `v` all of whose neighbors lie
+          -on `P`. It implies Harvey's conjecture, and hence Thomassen's. -/
+          -@[category research open, AMS 5]
+          -theorem zhan_conjecture {V : Type*} [Fintype V] [DecidableEq V]
+          -    (G : SimpleGraph V) (k : ℕ) (hk : 2 ≤ k) (hG : IsKConnected G k)
+          -    {x y : V} (hxy : x ≠ y) (P : G.Walk x y) (hP : P.IsPath)
+          -    (hmax : ∀ Q : G.Walk x y, Q.IsPath → Q.length ≤ P.length) :
+          -    k - 1 ≤ {v | v ∈ P.support ∧ v ≠ x ∧ v ≠ y ∧ ∀ w, G.Adj v w → w ∈ P.support}.ncard := by
+          +on `P`. This would imply Harvey's conjecture, and hence Thomassen's.
+          +
+          +[Rong Du and Xingzhi Zhan](https://arxiv.org/abs/2612.21926), Theorem 1 and Section 3, give a
+          +62-vertex counterexample for `k = 2`. A longest path between the specified endpoints has length
+          +36 and every vertex on that path has a neighbor outside it. -/
+          +@[category research solved, AMS 5]
+          +theorem zhan_conjecture :
+          +    ¬ ∀ {V : Type*} [Fintype V] [DecidableEq V]
+          +      (G : SimpleGraph V) (k : ℕ) (hk : 2 ≤ k) (hG : IsKConnected G k)
+          +      {x y : V} (hxy : x ≠ y) (P : G.Walk x y) (hP : P.IsPath)
+          +      (hmax : ∀ Q : G.Walk x y, Q.IsPath → Q.length ≤ P.length),
+          +      k - 1 ≤ {v | v ∈ P.support ∧ v ≠ x ∧ v ≠ y ∧ ∀ w, G.Adj v w → w ∈ P.support}.ncard := by
+             sorry
+           
+          PATCH
+          git apply --check citation.patch
+          git apply citation.patch
+          lake --wfail build FormalConjectures/Arxiv/2402.04572/ThomassenChord.lean

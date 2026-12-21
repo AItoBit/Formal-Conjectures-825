@@ -98,11 +98,11 @@
 | [786](786.md) | `Arxiv.2607.08366.min_modulus` | external-positive |
 | [787](787.md) | `Arxiv.2607.08630.balister_gyori_schelp_conjecture` | external-positive |
 | [788](788.md) | `Arxiv.2607.23662.selfPrefixSet_infinite` | partial |
-| [789](789.md) | `Arxiv.2607.23662.selfPrefixSet_count_asymptotic` | pending |
-| [790](790.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.three_charges` | pending |
-| [791](791.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound` | pending |
-| [792](792.md) | `Arxiv.2608.27697.infinite_sporadic_no_triangular_pair` | pending |
-| [793](793.md) | `Arxiv.2609.04980.generalized_erdos_sierpinski` | pending |
+| [789](789.md) | `Arxiv.2607.23662.selfPrefixSet_count_asymptotic` | partial |
+| [790](790.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.three_charges` | partial |
+| [791](791.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound` | partial |
+| [792](792.md) | `Arxiv.2608.27697.infinite_sporadic_no_triangular_pair` | partial |
+| [793](793.md) | `Arxiv.2609.04980.generalized_erdos_sierpinski` | partial |
 | [794](794.md) | `Arxiv.2609.04980.erdos_sierpinski` | pending |
 | [795](795.md) | `Arxiv.2610.08168.kuperberg_quadrilateral` | pending |
 | [796](796.md) | `Arxiv.2610.08168.chord_conjecture` | pending |

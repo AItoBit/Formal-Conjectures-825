@@ -190,6 +190,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 140](batches/140/README.md) · A counting implication in Lean, collinear bounds, local solubility for triangular pairs and a parity restriction.
+
 [Batch 139](batches/139/README.md) · External affirmative results for the minimum modulus and prescribed differences, plus new checks on integer values, cycle covers and decimal spacing.
 
 [Batch 138](batches/138/README.md) · Five partial results including a limitation on deleting points from optimal additive bases.

@@ -1,0 +1,6 @@
+789 [(6, 1), (10, 2), (1542, 461)] 99 integer block bounds
+790 axis maxima in 216 signed tests {(True, True): 2, (True, False): 2, (False, True): 2, (False, False): 2}
+791 rational derivative tests 528
+792 all moduli 1..180, exceptional lifts through 3^35
+793 both odd, h<=20 n<=100000 [(1, 3, 1), (3, 7, 1), (6, 5, 2), (7, 15, 1), (8, 13, 1), (9, 3, 9), (9, 1, 16), (15, 31, 1), (16, 13, 2), (17, 39, 1)]
+793 all counts h=1 k=1..6 [24, 19, 7, 0, 0, 0]

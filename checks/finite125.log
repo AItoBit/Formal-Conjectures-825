@@ -1,0 +1,16 @@
+704 [(1, 8421), (2, 966), (3, 168), (4, 29), (5, 6), (6, 2)] [(1, 7), (2, 3), (3, 11), (4, 5), (5, 2), (6, 89)]
+order criterion checks 2700
+705 [(1, 8426), (2, 941), (3, 189), (4, 27), (5, 7), (6, 1), (7, 1)] [(1, 5), (2, 3), (3, 2), (4, 2131), (5, 1531), (6, 33301), (7, 16651)]
+order criterion checks 2700
+706 contract / prime / late 1 42060 23221 255
+706 contract / prime / late 2 25362 39779 395
+706 contract / prime / late 3 13348 51332 856
+706 periods [(1, 1359), (11, 12), (18, 31052), (19, 1837), (56, 1260), (136, 30016)]
+706 polygon tests 945
+706 sieve checked through period 30030
+708 N 10000 first layer 12 others 6 max layer 7
+708 N 100000000000000000000 first layer 2924016 others 79155 max layer 70711
+709 340 short words compared with exhaustive companion search
+709 106 23 5512 cuts. First empty depths [(54, 2004), (55, 2022), (56, 912), (57, 318), (58, 186), (59, 60), (60, 2), (61, 8)]
+709 130 57 6240 cuts. First empty depths [(66, 2160), (67, 2376), (68, 1116), (69, 378), (70, 102), (71, 90), (73, 18)]
+709 130 47 6240 cuts. First empty depths [(66, 2232), (67, 2214), (68, 1344), (69, 306), (70, 108), (71, 30), (72, 6)]

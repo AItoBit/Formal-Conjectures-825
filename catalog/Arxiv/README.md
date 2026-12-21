@@ -13,12 +13,12 @@
 | [701](701.md) | `Arxiv.1102.5727.costas_array_32` | partial |
 | [702](702.md) | `Arxiv.1103.3808.problem_11.parts.i` | partial |
 | [703](703.md) | `Arxiv.1103.3808.problem_11.variants.linear` | partial |
-| [704](704.md) | `CunninghamChain.infinitely_many_firstKind_chains` | pending |
-| [705](705.md) | `CunninghamChain.infinitely_many_secondKind_chains` | pending |
-| [706](706.md) | `Arxiv.1207.5099.conjecture` | pending |
+| [704](704.md) | `CunninghamChain.infinitely_many_firstKind_chains` | partial |
+| [705](705.md) | `CunninghamChain.infinitely_many_secondKind_chains` | partial |
+| [706](706.md) | `Arxiv.1207.5099.conjecture` | partial |
 | [707](707.md) | `Arxiv.1405.4535.disjoint_golomb_rulers` | finite-negative |
-| [708](708.md) | `Arxiv.1601.03081.crystals_components_unique` | pending |
-| [709](709.md) | `Arxiv.1602.03722.binary_golay_other_lengths` | pending |
+| [708](708.md) | `Arxiv.1601.03081.crystals_components_unique` | partial |
+| [709](709.md) | `Arxiv.1602.03722.binary_golay_other_lengths` | partial |
 | [710](710.md) | `Arxiv.1609.08688.maximalLength_le_strong` | pending |
 | [711](711.md) | `Arxiv.1701.04475.crossing_superlinear` | pending |
 | [712](712.md) | `Arxiv.1701.08900.second_moment` | pending |

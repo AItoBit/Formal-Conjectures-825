@@ -176,6 +176,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 125](batches/125/README.md) · Five partial results, including a density estimate for subprime descent and exclusions for three periodic Golay seeds.
+
 [Batch 124](batches/124/README.md) · External negative answer at 700 with a separate interval argument for all sizes from 46. Four partial results.
 
 [Batch 123](batches/123/README.md) · A sieve on dyadic progressions, an eight-product tensor, a radius cutoff and a symbolic seed check.

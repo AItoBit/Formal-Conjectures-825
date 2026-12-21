@@ -1,0 +1,68 @@
+name: Check Boundary
+on:
+  push:
+    branches: ['checks/119-review']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6
+          persist-credentials: false
+      - name: Install Lean toolchain manager
+        run: |
+          set -eo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Retrieve compiled dependencies
+        run: lake exe cache get
+      - name: Check lemmas
+        run: |
+          set -eo pipefail
+
+          lake --wfail build FormalConjectures.Wikipedia.TwinPrimes FormalConjectures.Wikipedia.UnionClosed
+          cat >Check.lean <<'ENDCODE'
+          import FormalConjectures.Wikipedia.TwinPrimes
+          import FormalConjectures.Wikipedia.UnionClosed
+          
+          namespace Batch119
+          
+          theorem chen_split
+              (h : {p : ℕ | Prime p ∧ (Prime (p + 2) ∨ ∃ q r : ℕ, Prime q ∧ Prime r ∧
+                p + 2 = q * r)}.Infinite) :
+              {p : ℕ | Prime p ∧ Prime (p + 2)}.Infinite ∨
+              {p : ℕ | Prime p ∧ ¬ Prime (p + 2) ∧ ∃ q r : ℕ, Prime q ∧ Prime r ∧
+                p + 2 = q * r}.Infinite := by
+            by_contra hneg
+            have hfin := not_or.mp hneg
+            simp only [Set.not_infinite] at hfin
+            apply h
+            apply (hfin.1.union hfin.2).subset
+            rintro p ⟨hp, ht⟩
+            by_cases hh : Prime (p + 2)
+            · exact Or.inl ⟨hp, hh⟩
+            · exact Or.inr ⟨hp, hh, ht.resolve_left hh⟩
+          
+          open Finset
+          
+          theorem tight_even {α : Type*} [DecidableEq α] (A : Finset (Finset α))
+              (h : IsGreatest (Set.range fun i : α => (#{x ∈ A | i ∈ x} : ℚ)) ((1 / 2 : ℚ) * #A)) :
+              Even #A := by
+            obtain ⟨i, hi⟩ := h.1
+            refine ⟨#{x ∈ A | i ∈ x}, ?_⟩
+            change (#{x ∈ A | i ∈ x} : ℚ) = (1 / 2 : ℚ) * #A at hi
+            have he : (#A : ℚ) = (#{x ∈ A | i ∈ x} : ℚ) + (#{x ∈ A | i ∈ x} : ℚ) := by
+              linarith
+            exact_mod_cast he
+          
+          #print axioms chen_split
+          #print axioms tight_even
+          end Batch119
+          ENDCODE
+          lake env lean -DwarningAsError=true Check.lean

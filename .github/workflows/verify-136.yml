@@ -30,6 +30,7 @@ jobs:
           cat >Check.lean <<'ENDCODE'
           import FormalConjectures.Arxiv.«2603.16004».PermutationAvoidanceGame
           
+          /-! The reverse-reply inductive predicate implies a second-player win. -/
           namespace Batch136
           open Arxiv.«2603.16004»
           

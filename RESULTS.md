@@ -179,6 +179,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 129](batches/129/README.md) · Five partial results including a Gibbs limit calculation and exact symmetry tests.
+
 [Batch 128](batches/128/README.md) · Five partial results, including a suffix count for long trajectories and a separation estimate for Welch permutations.
 
 [Batch 127](batches/127/README.md) · Rational witnesses for all 15 single deletions, three other partial results and an external affirmative answer at 719.

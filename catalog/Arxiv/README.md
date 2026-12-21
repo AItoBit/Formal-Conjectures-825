@@ -35,11 +35,11 @@
 | [723](723.md) | `SpectralSetProduct.isSpectral_right_of_product_of_convexBody` | partial |
 | [724](724.md) | `Arxiv.2210.16661.golomb_taylor_conjecture` | partial |
 | [725](725.md) | `Arxiv.2211.10788.infinitely_many_lucas_fibonacci_sum_primes` | partial |
-| [726](726.md) | `Arxiv.2211.15847.continuous_periodic_tiling_conjecture_dim_two` | pending |
-| [727](727.md) | `Arxiv.id2303_01089.conjecture_1_3` | pending |
-| [728](728.md) | `Arxiv.2303.02349.no_perfect_code_twice_prime` | pending |
-| [729](729.md) | `Arxiv.2306.13319.kochen_specker_minimum` | pending |
-| [730](730.md) | `Arxiv.2312.00464.dittert_conjecture` | pending |
+| [726](726.md) | `Arxiv.2211.15847.continuous_periodic_tiling_conjecture_dim_two` | partial |
+| [727](727.md) | `Arxiv.id2303_01089.conjecture_1_3` | partial |
+| [728](728.md) | `Arxiv.2303.02349.no_perfect_code_twice_prime` | partial |
+| [729](729.md) | `Arxiv.2306.13319.kochen_specker_minimum` | partial |
+| [730](730.md) | `Arxiv.2312.00464.dittert_conjecture` | partial |
 | [731](731.md) | `Arxiv.2312.06629.loops_unbounded` | pending |
 | [732](732.md) | `Arxiv.2312.06629.every_period_occurs` | pending |
 | [733](733.md) | `Arxiv.2402.04572.thomassen_chord_conjecture` | pending |

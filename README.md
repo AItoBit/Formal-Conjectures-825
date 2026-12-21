@@ -6,8 +6,9 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 ## Progress on 21 December 2026
 
-**175 proposed answers** comprise 135 affirmative answers and 40 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 577 statements have partial results or first-pass notes. The remaining 73 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**175 proposed answers** comprise 135 affirmative answers and 40 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 582 statements have partial results or first-pass notes. The remaining 68 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 133 · Paley cliques, natural functions and real diagonal orbits](batches/133/README.md) Five partial results including a two-line obstruction and simultaneous prime divisors on subprogressions.
 - [Batch 132 · A weighted counterexample and four partial results](batches/132/README.md) Lean verifies Moser's example against the universal weighted assertion. Four further results concern divisor sums, cycle weights, ramification and cuts.
 - [Batch 131 · Quasiprimitive actions and least primes](batches/131/README.md) A simple-group reduction and four partial bounds or reductions for Fiori's conjectures.
 - [Batch 130 · Prime maps and longest paths](batches/130/README.md) A proposed written proof of unboundedly many loops, an external counterexample by Du and Zhan, and three partial results.
@@ -167,8 +168,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 59 | 72 |
-| **Total** | **825** | **752** | **73** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 64 | 67 |
+| **Total** | **825** | **757** | **68** |
 
 ## Reproduce
 

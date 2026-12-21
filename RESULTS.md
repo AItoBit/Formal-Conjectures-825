@@ -182,6 +182,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 133](batches/133/README.md) · Five partial results including a two-line obstruction and simultaneous prime divisors on subprogressions.
+
 [Batch 132](batches/132/README.md) · Lean verifies Moser's example against the universal weighted assertion. Four further results concern divisor sums, cycle weights, ramification and cuts.
 
 [Batch 131](batches/131/README.md) · A simple-group reduction and four partial bounds or reductions for Fiori's conjectures.

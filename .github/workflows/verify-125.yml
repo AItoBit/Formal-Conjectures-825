@@ -48,6 +48,10 @@ jobs:
           theorem tail₁ {k : ℕ} (hk : 0 < k)
               (h : Set.Infinite {p : ℕ | IsFirstKindChainOfLength p (k+1)}) :
               Set.Infinite {p : ℕ | IsFirstKindChainOfLength p k} := by
+            have hi : Function.Injective (fun p : ℕ => 2*p+1) := by
+              intro a b hab
+              dsimp at hab
+              omega
             apply (h.image hi.injOn).mono
             rintro _ ⟨p, hp, rfl⟩
             refine ⟨hk, ?_, ?_⟩
@@ -60,6 +64,10 @@ jobs:
           theorem tail₂ {k : ℕ} (hk : 0 < k)
               (h : Set.Infinite {p : ℕ | IsSecondKindChainOfLength p (k+1)}) :
               Set.Infinite {p : ℕ | IsSecondKindChainOfLength p k} := by
+            have hi : Function.Injective (fun p : ℕ => 2*p-1) := by
+              intro a b hab
+              dsimp at hab
+              omega
             apply (h.image hi.injOn).mono
             rintro _ ⟨p, hp, rfl⟩
             refine ⟨hk, ?_, ?_⟩

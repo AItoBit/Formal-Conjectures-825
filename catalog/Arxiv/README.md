@@ -103,11 +103,11 @@
 | [791](791.md) | `Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound` | partial |
 | [792](792.md) | `Arxiv.2608.27697.infinite_sporadic_no_triangular_pair` | partial |
 | [793](793.md) | `Arxiv.2609.04980.generalized_erdos_sierpinski` | partial |
-| [794](794.md) | `Arxiv.2609.04980.erdos_sierpinski` | pending |
-| [795](795.md) | `Arxiv.2610.08168.kuperberg_quadrilateral` | pending |
-| [796](796.md) | `Arxiv.2610.08168.chord_conjecture` | pending |
-| [797](797.md) | `Arxiv.2610.08796.exists_isPolyTime_bayesNash` | pending |
-| [798](798.md) | `Arxiv.2610.09474.chromaticNumber_le_three_of_not_isIntegral` | pending |
+| [794](794.md) | `Arxiv.2609.04980.erdos_sierpinski` | partial |
+| [795](795.md) | `Arxiv.2610.08168.kuperberg_quadrilateral` | partial |
+| [796](796.md) | `Arxiv.2610.08168.chord_conjecture` | partial |
+| [797](797.md) | `Arxiv.2610.08796.exists_isPolyTime_bayesNash` | external-positive |
+| [798](798.md) | `Arxiv.2610.09474.chromaticNumber_le_three_of_not_isIntegral` | partial |
 | [799](799.md) | `Arxiv.2610.09474.chromaticNumber_le_four` | pending |
 | [800](800.md) | `Arxiv.2610.19597.erdos_odlyzko_sarkozy` | pending |
 | [801](801.md) | `Arxiv.2610.39116.kalai_triangulations` | pending |

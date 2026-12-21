@@ -187,8 +187,11 @@ The following rows have an argument or counterexample. These results include rep
 | [775](catalog/Arxiv/775.md) | lean-positive | [Standalone Lean proof using a common suffix and a finite residual automaton. No upstream Mathlib build.](Research/VisiblyPushdown/README.md) |
 | [786](catalog/Arxiv/786.md) | external-positive | [Renneson's general lower bound and finite replication through six labels.](batches/139/786.md) |
 | [787](catalog/Arxiv/787.md) | external-positive | [External proof rebuilt at wiseguy325's PR revision.](batches/139/787.md) |
+| [797](catalog/Arxiv/797.md) | external-positive | [Kintali's deterministic theorem with a marginal and encoding audit.](batches/141/797.md) |
 
 ## Further work
+
+[Batch 141](batches/141/README.md) · Kintali's external result for 797 and a period-sixteen coloring certificate for a specific decic, with three more partial results.
 
 [Batch 140](batches/140/README.md) · A counting implication in Lean, collinear bounds, local solubility for triangular pairs and a parity restriction.
 

@@ -1,0 +1,6 @@
+794 equal sums 40 through 300000 [14, 206, 957, 1334, 1364, 1634, 2685, 2974]
+795 clipped squares passing sufficient test 23 of 400
+796 convex grid polygons 627 two-strip failures 336
+797 exact exchange tests 33396 and zero-prior check
+798 period 16, all 14368 signed transitions
+798 optimal restricted separation numerator 165 [165, 224, 224, 165, 269, 236, 213, 180]

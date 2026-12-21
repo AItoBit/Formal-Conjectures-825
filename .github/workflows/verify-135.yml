@@ -50,7 +50,7 @@ jobs:
           -- Adapted from Han Wu, github.com/mimaowang/random-majority-tournaments at
           -- a60f3119790e12a4952d01145cf551c996bdb3c3. Replace definitions with FC imports.
           import FormalConjectures.Arxiv.«2603.04174».MajorityTournaments
-          /- ## Strict majority in a finite grid -/
+          /-! ## Strict majority in a finite grid -/
           
           open Finset
           set_option maxHeartbeats 1200000

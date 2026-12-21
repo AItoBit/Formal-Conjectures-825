@@ -50,10 +50,10 @@ jobs:
               calc
                 _ = s*e + (k+1) := by omega
                 _ = _ := by rw [hk]; ring
-            have h₀ : phi k p = s*d*q := by rw [phi, if_pos pp, ha]
-            have h₁ : phi k (s*d*q) = q := by rw [phi, if_neg hd, hmaxd]
-            have h₂ : phi k q = s*e*p := by rw [phi, if_pos pq, hb]
-            have h₃ : phi k (s*e*p) = p := by rw [phi, if_neg he, hmaxe]
+            have h₀ : phi k p = s*d*q := by rw [phi, ite_eq_left pp, ha]
+            have h₁ : phi k (s*d*q) = q := by rw [phi, ite_eq_right hd, hmaxd]
+            have h₂ : phi k q = s*e*p := by rw [phi, ite_eq_left pq, hb]
+            have h₃ : phi k (s*e*p) = p := by rw [phi, ite_eq_right he, hmaxe]
             refine ⟨p, pp.two_le, ⟨4, by decide, ?_⟩, ?_⟩
             · change phi k (phi k (phi k (phi k p))) = p
               rw [h₀, h₁, h₂, h₃]
@@ -70,6 +70,7 @@ jobs:
                   change phi k (phi k (phi k p)) = _
                   rw [h₀, h₁, h₂]
               · rintro _ ⟨n, rfl⟩
+                change (phi k)^[n] p ∈ ({p, s*d*q, q, s*e*p} : Set ℕ)
                 induction n with
                 | zero => exact Set.mem_insert _ _
                 | succ n ih =>

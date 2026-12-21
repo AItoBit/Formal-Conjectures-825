@@ -1,0 +1,37 @@
+773: all 255 nonempty corner sets
+774 witness 3 8 7
+774 witness 5 20 11
+774 excluded 7 16 30
+774 excluded 11 10 10
+774 excluded 13 28 110
+774 excluded 17 36 70
+774 excluded 19 18 35
+774 witness 23 48 47
+774 excluded 29 14 27
+774 excluded 31 30 59
+776 first surviving fan 3 7
+776 first surviving fan 4 7
+776 first surviving fan 5 9
+776 first surviving fan 6 11
+776 first surviving fan 7 13
+776 first surviving fan 8 15
+776 first surviving fan 9 17
+776 first surviving fan 10 19
+776 first surviving fan 11 21
+776 first surviving fan 12 23
+6 0 [1, 0, 0, 0] False
+7 0 [1, 0, 0, 0] False
+8 0 [1, 0, 0, 0] False
+9 2 [1, 2, 0, 0] False
+10 2 [1, 2, 0, 0] False
+11 2 [1, 2, 0, 0] False
+12 5 [1, 5, 0, 0] False
+13 25 [1, 25, 13, 32] False
+14 47 [1, 47, 19, 40] False
+15 47 [1, 47, 19, 40] False
+16 57 [1, 58, 51, 128] False
+17 85 [1, 86, 69, 136] False
+18 181 [1, 185, 778, 1440] False
+19 261 [1, 265, 1131, 1880] False
+20 261 [1, 265, 1131, 1880] False
+778: all prefixes covered from 1 through 1541

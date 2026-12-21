@@ -82,12 +82,12 @@
 | [770](770.md) | `Arxiv.2603.16004.second_player_wins` | written-positive |
 | [771](771.md) | `Arxiv.2603.17434.card_A_le_three` | partial |
 | [772](772.md) | `Arxiv.2603.22010.bollobas_meir` | partial |
-| [773](773.md) | `Arxiv.2603.22010.bollobas_meir_three` | pending |
-| [774](774.md) | `Arxiv.2604.17847.exists_prime_rankOfApparition_dvd_pisanoPeriod` | pending |
+| [773](773.md) | `Arxiv.2603.22010.bollobas_meir_three` | partial |
+| [774](774.md) | `Arxiv.2604.17847.exists_prime_rankOfApparition_dvd_pisanoPeriod` | partial |
 | [775](775.md) | `Arxiv.2604.22375.isRegular_preimage_of_isVPL` | lean-positive |
-| [776](776.md) | `Arxiv.2605.02731.dean_conjecture` | pending |
-| [777](777.md) | `Arxiv.2605.02731.dean_conjecture.variants.five` | pending |
-| [778](778.md) | `Arxiv.2605.14229.lm_diameter_attains_gap_bound` | pending |
+| [776](776.md) | `Arxiv.2605.02731.dean_conjecture` | partial |
+| [777](777.md) | `Arxiv.2605.02731.dean_conjecture.variants.five` | partial |
+| [778](778.md) | `Arxiv.2605.14229.lm_diameter_attains_gap_bound` | partial |
 | [779](779.md) | `Arxiv.2606.03696.bondy_conjecture` | pending |
 | [780](780.md) | `Arxiv.2606.06831.d_chromatic_index_le` | pending |
 | [781](781.md) | `Arxiv.2606.11069.extremalSets_different_card` | pending |

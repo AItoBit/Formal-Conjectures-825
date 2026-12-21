@@ -113,11 +113,11 @@
 | [801](801.md) | `Arxiv.2610.39116.kalai_triangulations` | external-positive |
 | [802](802.md) | `Arxiv.2610.41843.galois_prime_to_p_large` | partial |
 | [803](803.md) | `Arxiv.2611.00397.krzyz_conjecture` | external-positive |
-| [804](804.md) | `Arxiv.2611.07082.k4_free_balanced_bipartition` | pending |
-| [805](805.md) | `Arxiv.2611.13660.bollobas_thomason` | pending |
-| [806](806.md) | `Arxiv.2611.22656.real_and_integer_optima_agree` | pending |
-| [807](807.md) | `Arxiv.2611.26641.kuzmin_conjecture` | pending |
-| [808](808.md) | `Arxiv.2611.30333.binary_fano_plane` | pending |
+| [804](804.md) | `Arxiv.2611.07082.k4_free_balanced_bipartition` | partial |
+| [805](805.md) | `Arxiv.2611.13660.bollobas_thomason` | partial |
+| [806](806.md) | `Arxiv.2611.22656.real_and_integer_optima_agree` | partial |
+| [807](807.md) | `Arxiv.2611.26641.kuzmin_conjecture` | partial |
+| [808](808.md) | `Arxiv.2611.30333.binary_fano_plane` | partial |
 | [809](809.md) | `Arxiv.2611.31067.ternary_legendre_conjecture` | pending |
 | [810](810.md) | `Arxiv.2612.03291.recaman_little_o` | pending |
 | [811](811.md) | `Arxiv.2612.03291.recaman_subtraction_frequency` | pending |

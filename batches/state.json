@@ -1,7 +1,7 @@
 {
   "source_sha256": "191e2ec8d30671c6046e8eba6a548c466b283ce718906d326906c50682ecfd80",
   "batch_size": 5,
-  "batch": 142,
+  "batch": 143,
   "round": 1,
   "completed_in_round": [
     5,
@@ -712,27 +712,32 @@
     800,
     801,
     802,
-    803
-  ],
-  "next_ids": [
+    803,
     804,
     805,
     806,
     807,
     808
   ],
+  "next_ids": [
+    809,
+    810,
+    811,
+    812,
+    813
+  ],
   "last_ids": [
-    799,
-    800,
-    801,
-    802,
-    803
+    804,
+    805,
+    806,
+    807,
+    808
   ],
   "counts": {
     "positive": 145,
     "negative": 41,
-    "partial_or_first_pass": 616,
-    "pending": 23
+    "partial_or_first_pass": 621,
+    "pending": 18
   },
   "deferred_ids": [
     460
@@ -757,8 +762,8 @@
     "batch": 121,
     "base": "30fbb7ad042c1cc9f3f83eda3808bbe53d0a56b7",
     "check_before_sync": "https://github.com/google-deepmind/formal-conjectures/pull/11001",
-    "through": 142,
-    "last_staged_batch": 142,
+    "through": 143,
+    "last_staged_batch": 143,
     "also_check": "https://github.com/google-deepmind/formal-conjectures/pull/11016",
     "staged_branch": "staging-825-batch-130",
     "staged_from": "05eba2eb542b1d3a90da0b331661ea2c17e2ef54"

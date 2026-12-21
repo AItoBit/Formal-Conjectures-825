@@ -193,6 +193,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 143](batches/143/README.md) · Five partial results, including an exact orbit obstruction for the binary plane.
+
 [Batch 142](batches/142/README.md) · The Kalai–Meagher and Krzyż bounds have external proofs. Three further entries remain partial.
 
 [Batch 141](batches/141/README.md) · Kintali's external result for 797 and a period-sixteen coloring certificate for a specific decic, with three more partial results.

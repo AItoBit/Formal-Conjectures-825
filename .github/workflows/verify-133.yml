@@ -54,14 +54,10 @@ jobs:
                 · exact Or.inl ⟨c+d, fun n => congrArg₂ (· + ·) (h n) (k n)⟩
                 · right
                   intro n
-                  have := k n
-                  change n ≤ f n + g n
-                  omega
+                  exact (k n).trans (show (g n : ℕ) ≤ (f n : ℕ) + (g n : ℕ) from Nat.le_add_left _ _)
               · right
                 intro n
-                have := h n
-                change n ≤ f n + g n
-                omega
+                exact (h n).trans (show (f n : ℕ) ≤ (f n : ℕ) + (g n : ℕ) from Nat.le_add_right _ _)
             | @mul f g _ _ h k =>
               rcases h with ⟨c,h⟩ | h
               · rcases k with ⟨d,k⟩ | k
@@ -84,16 +80,19 @@ jobs:
                 · right
                   intro n
                   change (n : ℕ) ≤ ((f n ^ (g n : ℕ) : ℕ+) : ℕ)
-                  rw [h, PNat.coe_pow]
-                  have h2 : 2 ≤ (c : ℕ) := by omega
+                  rw [h, PNat.pow_coe]
+                  have h2 : 2 ≤ (c : ℕ) := by
+                    have hne : (c : ℕ) ≠ 1 := fun e => hc (Subtype.ext e)
+                    have hpos : 0 < (c : ℕ) := c.pos
+                    omega
                   exact le_trans (show (n : ℕ) ≤ (g n : ℕ) from k n)
                     ((Nat.lt_two_pow_self _).le.trans (Nat.pow_le_pow_left h2 _))
               · right
                 intro n
                 change (n : ℕ) ≤ ((f n ^ (g n : ℕ) : ℕ+) : ℕ)
-                rw [PNat.coe_pow]
+                rw [PNat.pow_coe]
                 exact le_trans (show (n : ℕ) ≤ (f n : ℕ) from h n)
-                  (Nat.le_self_pow (g n).pos.ne' _)
+                  (by simpa only [pow_one] using Nat.pow_le_pow_right (f n).pos (show 1 ≤ (g n : ℕ) from (g n).pos))
           
           theorem upgrade (H : ∀ f : ℕ+ → ℕ+, IsNatural f → (¬∃ c, ∀ n, f n = c) →
               ∃ n, ¬(f n : ℕ).Prime) (f : ℕ+ → ℕ+) (hf : IsNatural f)
@@ -105,9 +104,13 @@ jobs:
               rintro ⟨c, he⟩
               have := grow (c+m)
               rw [he] at this
+              change (c : ℕ) + (m : ℕ) ≤ (c : ℕ) at this
+              have hmpos : 0 < (m : ℕ) := m.pos
               omega
             obtain ⟨n, h⟩ := H _ (substitute hf (.add .id (.const m))) hn
             have : n + m ≤ m := hm (show n+m ∈ {x : ℕ+ | ¬(f x : ℕ).Prime} from h)
+            change (n : ℕ) + (m : ℕ) ≤ (m : ℕ) at this
+            have hnpos : 0 < (n : ℕ) := n.pos
             omega
           
           #print axioms substitute

@@ -58,7 +58,8 @@ jobs:
           
           theorem both (he : Transcendental (IntermediateField.adjoin ℚ ({π} : Set ℝ)) (exp 1)) :
               Transcendental ℚ (exp 1 + π) ∧ Transcendental ℚ (exp 1 * π) :=
-            transfer _ (IntermediateField.subset_adjoin (by simp)) he
+            transfer (IntermediateField.adjoin ℚ ({π} : Set ℝ))
+              (IntermediateField.subset_adjoin ℚ ({π} : Set ℝ) (Set.mem_singleton π)) he
           
           #print axioms transfer
           #print axioms both

@@ -175,6 +175,8 @@ The following rows have an argument or counterexample. These results include rep
 
 ## Further work
 
+[Batch 122](batches/122/README.md) · Power transport, a failed overlap criterion and a joint Wilson–Wolstenholme lift.
+
 [Batch 121](batches/121/README.md) · Five partial results including a support criterion and joint limit laws for counts at adjacent bases.
 
 [Batch 120](batches/120/README.md) · Five partial results including simultaneous local prescriptions in varying quadratic fields and an orbit construction at order 172.

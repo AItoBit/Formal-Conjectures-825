@@ -363,9 +363,9 @@
 | [658](658.md) | `WieferichMirimanoffPrime.isMirimanoffPrime_iff` | partial |
 | [659](659.md) | `WieferichPrime.infinite_isWieferichPrime` | partial |
 | [660](660.md) | `WieferichPrime.isWieferichPrime_iff` | partial |
-| [661](661.md) | `WieferichPrime.infinite_isWieferichPrimeBase` | pending |
-| [662](662.md) | `WieferichPrime.exists_isWieferichPrimeBase_47` | pending |
-| [663](663.md) | `WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture` | pending |
-| [664](664.md) | `WilsonPrime.infinitely_many_wilson_primes` | pending |
-| [665](665.md) | `WolstenholmePrime.wolstenholme_prime_infinite` | pending |
+| [661](661.md) | `WieferichPrime.infinite_isWieferichPrimeBase` | partial |
+| [662](662.md) | `WieferichPrime.exists_isWieferichPrimeBase_47` | partial |
+| [663](663.md) | `WilfNumericalSemigroupConjecture.wilf_numerical_semigroup_conjecture` | partial |
+| [664](664.md) | `WilsonPrime.infinitely_many_wilson_primes` | partial |
+| [665](665.md) | `WolstenholmePrime.wolstenholme_prime_infinite` | partial |
 | [666](666.md) | `WoodallPrimes.infinitely_many_woodall_primes` | pending |

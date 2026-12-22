@@ -1,7 +1,7 @@
 {
   "source_sha256": "191e2ec8d30671c6046e8eba6a548c466b283ce718906d326906c50682ecfd80",
   "batch_size": 5,
-  "batch": 143,
+  "batch": 147,
   "round": 1,
   "completed_in_round": [
     5,
@@ -717,27 +717,41 @@
     805,
     806,
     807,
-    808
-  ],
-  "next_ids": [
+    808,
     809,
     810,
     811,
     812,
-    813
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825
+  ],
+  "next_ids": [
+    1,
+    2,
+    3,
+    4,
+    21
   ],
   "last_ids": [
-    804,
-    805,
-    806,
-    807,
-    808
+    824,
+    825
   ],
   "counts": {
     "positive": 145,
-    "negative": 41,
-    "partial_or_first_pass": 621,
-    "pending": 18
+    "negative": 44,
+    "partial_or_first_pass": 635,
+    "pending": 1
   },
   "deferred_ids": [
     460
@@ -762,10 +776,19 @@
     "batch": 121,
     "base": "30fbb7ad042c1cc9f3f83eda3808bbe53d0a56b7",
     "check_before_sync": "https://github.com/google-deepmind/formal-conjectures/pull/11001",
-    "through": 143,
-    "last_staged_batch": 143,
+    "through": 147,
+    "last_staged_batch": 147,
     "also_check": "https://github.com/google-deepmind/formal-conjectures/pull/11016",
     "staged_branch": "staging-825-batch-130",
     "staged_from": "05eba2eb542b1d3a90da0b331661ea2c17e2ef54"
+  },
+  "short_batches": {
+    "147": {
+      "reviewed": [
+        824,
+        825
+      ],
+      "reason": "Stopped at requested local ID 825."
+    }
   }
 }

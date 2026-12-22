@@ -4,10 +4,14 @@ A research notebook and standalone Lean project for 825 statements from 12 colle
 
 **Start with [results](RESULTS.md), [the index of all 825 declarations](index.csv), or [the verification log](checks/replay.log).** The index distinguishes proofs on paper, finite computations, standalone Lean checks, implications depending on external work and pending questions. A link to a pull request is a lead for review. It does not attest to correctness or acceptance.
 
-## Progress on 21 December 2026
+## Progress on 22 December 2026
 
-**186 proposed answers** comprise 145 affirmative answers and 41 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 621 statements have partial results or first-pass notes. The remaining 18 are pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
+**189 proposed answers** comprise 145 affirmative answers and 44 counterexamples or other negative answers. They include previously published work, reconstructions, and computations. Another 635 statements have partial results or first-pass notes. ID 460 remains pending. All twelve collections now have evidence for at least one entry. No claim is made that the 825 questions have been solved or that these arguments have been certified in the upstream Mathlib project.
 
+- [Batch 147 · Bass trace and uniform mixing](batches/147/README.md)
+- [Batch 146 · Triangular packing, Weyl and Poisson algebras, stable freeness](batches/146/README.md)
+- [Batch 145 · Central gcds, rotations and Hopf cohomology](batches/145/README.md)
+- [Batch 144 · Ternary sequences, Recamán, KNRS and prime-power gaps](batches/144/README.md)
 - [Batch 143 · Balanced partitions, rulers, nilpotence and the binary plane](batches/143/README.md) Five partial results, including an exact orbit obstruction for the binary plane.
 - [Batch 142 · Periodic coloring, products of primes and two external solutions](batches/142/README.md) The Kalai–Meagher and Krzyż bounds have external proofs. Three further entries remain partial.
 - [Batch 141 · Divisor sums, parallelograms, games and periodic labels](batches/141/README.md) Kintali's external result for 797 and a period-sixteen coloring certificate for a specific decic, with three more partial results.
@@ -178,8 +182,8 @@ The [main notebook](https://github.com/AItoBit/Formal-Conjectures-825) is mirror
 | [Papers](catalog/Paper/README.md) | 82 | 82 | 0 |
 | [Wikipedia](catalog/Wikipedia/README.md) | 365 | 364 | 1 |
 | [Written on the Wall II](catalog/WrittenOnTheWallII/README.md) | 28 | 28 | 0 |
-| [arXiv](catalog/Arxiv/README.md) | 131 | 114 | 17 |
-| **Total** | **825** | **807** | **18** |
+| [arXiv](catalog/Arxiv/README.md) | 131 | 131 | 0 |
+| **Total** | **825** | **824** | **1** |
 
 ## Reproduce
 

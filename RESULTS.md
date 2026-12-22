@@ -190,8 +190,16 @@ The following rows have an argument or counterexample. These results include rep
 | [797](catalog/Arxiv/797.md) | external-positive | [Kintali's deterministic theorem with a marginal and encoding audit.](batches/141/797.md) |
 | [801](catalog/Arxiv/801.md) | external-positive | [Kalai–Meagher bound via external triangulation proof and a separately checked Lean implication.](batches/142/801.md) |
 | [803](catalog/Arxiv/803.md) | external-positive | [Ian Chan's proof rebuilt with the exact coefficient statement in Lean.](batches/142/803.md) |
+| [812](catalog/Arxiv/812.md) | external-negative | [Li and Xu give a fixed 22-vertex graph violating the KNRS bound.](batches/144/812.md) |
+| [814](catalog/Arxiv/814.md) | external-negative | [The odd central-band formula fails at n = 10460353935.](batches/145/814.md) |
+| [821](catalog/Arxiv/821.md) | external-negative | [Kiselev's rational operators refute rank two. The six commutators were replayed.](batches/146/821.md) |
 
 ## Further work
+
+- [Batch 147 · Bass trace and uniform mixing](batches/147/README.md)
+- [Batch 146 · Triangular packing, Weyl and Poisson algebras, stable freeness](batches/146/README.md)
+- [Batch 145 · Central gcds, rotations and Hopf cohomology](batches/145/README.md)
+- [Batch 144 · Ternary sequences, Recamán, KNRS and prime-power gaps](batches/144/README.md)
 
 [Batch 143](batches/143/README.md) · Five partial results, including an exact orbit obstruction for the binary plane.
 

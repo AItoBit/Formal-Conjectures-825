@@ -1,0 +1,39 @@
+name: Check Moser counterexample
+on:
+  push:
+    branches: ['checks/moser-741-68649032']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: AItoBit/formal-conjectures
+          ref: 68649032473dc62da9a346091aa2435dcee27a57
+          persist-credentials: false
+      - name: Install pinned toolchain and fetch cache
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake exe cache get
+      - name: Build module and audit the theorem
+        run: |
+          set -euo pipefail
+          lake --wfail build 'FormalConjectures.Arxiv.«2405.01530».RepresentationFunctionLimsup'
+          cat > Audit741.lean <<'LEAN'
+          import FormalConjectures.Arxiv.«2405.01530».RepresentationFunctionLimsup
+          open Filter Arxiv.«2405.01530»
+          example : ¬ ∀ (h : ℕ), 2 ≤ h → ∀ (b : Fin h → ℕ), (∀ i, 0 < b i) →
+              Finset.univ.gcd b = 1 → ∀ (A : Set ℕ), (∀ᶠ n in atTop, 0 < repCount b A n) →
+              ∀ c : ℝ, c < 1 → ∃ᶠ n : ℕ in atTop, c * Real.log n < (repCount b A n : ℝ) :=
+            limsup_repCount_ge_one
+          #print axioms Arxiv.«2405.01530».limsup_repCount_ge_one
+          LEAN
+          lake env lean Audit741.lean | tee axioms.txt
+          grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.txt

@@ -1,0 +1,29 @@
+name: Check Arxiv status changes
+on:
+  push:
+    branches: ['checks/825-status-dec22']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/checks/825-status-dec22'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: AItoBit/formal-conjectures
+          ref: c3c074d13d97297fa7e945206fe2e33d7ba94b5b
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain and dependencies
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+          lake exe cache get
+      - name: Build the changed modules
+        run: |
+          lake --wfail build 'FormalConjectures.Arxiv.«2612.09732».KNRSConjecture' 'FormalConjectures.Arxiv.«2612.11603».CentralBinomialGcd'
